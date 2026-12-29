@@ -1,0 +1,15 @@
+/* ---------- Pages de service : Mentions légales et Page introuvable ----------
+   Charte « Le fil conducteur ». Des pages à lire, sans décor ajouté : le titre de chaque partie à gauche,
+   son texte à droite ; l'un sous l'autre sur tablette et téléphone. */
+.service-corps { position: relative; z-index: 3; }
+.service-corps section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, var(--mesure)); gap: 14px 48px; padding-block: 30px 34px; border-top: 1px solid var(--filet); }
+.service-corps h2 { font-size: clamp(1.55rem, 2.1vw, 1.9rem); line-height: 1.12; }
+.service-corps p { overflow-wrap: anywhere; text-wrap: pretty; }
+.service-corps p + p { margin-top: 12px; }
+/* Ces pages ne sont dans aucune rubrique : la bille du menu ne se pose nulle part */
+body:has(.page-service) .menu-fil b { visibility: hidden; }
+.page-introuvable .page-tete { min-height: 58vh; }
+.page-introuvable .actions { margin-top: 34px; }
+.page-introuvable .autre-langue { margin-top: 30px; color: var(--gris); }
+@media (max-width: 900px) { .service-corps section { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .page-introuvable .actions .bouton { width: 100%; } }

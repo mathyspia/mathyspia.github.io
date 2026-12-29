@@ -1,0 +1,71 @@
+/* ---------- CV & Contact ----------
+   Charte « Le fil conducteur ». La tête porte le panneau de contact, à droite (gabarit.css). Puis
+   le CV, posé comme une feuille blanche sur la brume ; à l'impression, il tient sur une page A4,
+   pied de page compris. Les blocs data-si s'affichent ou se cachent selon tools/synchroniser.mjs
+   (le PDF du CV, l'adresse de courriel) : ne pas écrire « hidden » à la main. */
+
+/* Les noms des compétences restent entiers, même sur téléphone */
+
+/* ---------- Le panneau de contact ---------- */
+.page-contact .page-tete--cote { align-items: center; }
+.contact-panneau { display: grid; justify-items: start; gap: 14px; padding: 24px 26px 26px; }
+.contact-panneau h2 { font-size: clamp(1.55rem, 2.1vw, 1.9rem); }
+.contact-courriel { display: grid; justify-items: start; gap: 8px; max-width: 100%; }
+.contact-courriel p { max-width: 100%; color: var(--gris); overflow-wrap: anywhere; }
+.contact-panneau .bouton { padding-inline: 22px; }
+
+/* ---------- Le CV ---------- */
+.cv-section { position: relative; z-index: 3; padding-top: 34px; }
+.cv-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.cv-reste dd strong { padding: 1px 9px; border-radius: 8px; background: var(--lum-clair); color: var(--encre); }
+.cv-feuille { margin-top: 30px; padding: clamp(26px, 4vw, 58px) clamp(22px, 4.6vw, 66px); border: 1px solid var(--filet); border-radius: 22px; background: var(--blanc); box-shadow: 0 40px 80px -56px rgb(18 48 58 / .55); }
+.cv-colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 60px; }
+.cv-colonne h3 { margin-top: 40px; padding-bottom: 10px; border-bottom: 2.5px solid var(--fil); font-size: 1.45rem; }
+.cv-colonne > h3:first-child { margin-top: 0; }
+.cv-colonnes > .cv-colonne + .cv-colonne > h3:first-child { margin-top: 40px; }
+.cv-lignes > div { padding-block: 12px; border-top: 1px solid var(--filet); }
+.cv-lignes > div:first-child { border-top: 0; }
+.cv-lignes dt { font-weight: 600; line-height: 1.35; }
+.cv-lignes dd { margin-top: 3px; color: var(--gris); line-height: 1.5; }
+.cv-lignes sup { font-size: .7em; line-height: 0; }
+.cv-insecable { white-space: nowrap; }
+.cv-note { margin-top: 12px; color: var(--gris); }
+.cv-colonne .pastilles { margin-top: 12px; }
+.cv-liste { margin-top: 10px; }
+.cv-liste li { padding-block: 5px; color: var(--gris); }
+.cv-suite { margin-top: 2px; }
+.cv-suite a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 900px) {
+  .cv-colonnes { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .cv-colonnes > .cv-colonne + .cv-colonne > h3:first-child { margin-top: 0; }
+}
+@media (max-width: 620px) {
+  .contact-panneau { padding: 20px 18px 22px; }
+  .contact-panneau .bouton, .cv-tete .bouton { width: 100%; }
+  .cv-tete > div { width: 100%; }
+}
+
+/* ---------- Replis ---------- */
+@media (prefers-contrast: more) { :is(.contact-courriel p, .cv-lignes dd, .cv-note, .cv-liste li) { color: var(--encre); } }
+@media print {
+  /* Tout le CV résumé sur une feuille A4, pied compris : c'est lui qui porte mon nom */
+  .page-contact .ariane, .cv-tete .bouton, .cv-suite { display: none !important; }
+  .page-contact .page-tete { padding-block: 0 6px; }
+  .page-contact h1 { margin-top: 0; font-size: 1.75rem; }
+  .page-contact .page-tete .chapeau, .contact-panneau p { margin-top: 6px; font-size: .875rem; }
+  .contact-panneau { gap: 6px; padding: 10px 14px; }
+  .contact-panneau h2 { font-size: 1.1rem; }
+  .contact-panneau .bouton { min-height: 0; padding: 3px 12px; font-size: .875rem; }
+  .cv-section { padding-top: 8px; }
+  .cv-section h2 { font-size: 1.375rem; }
+  .cv-feuille { margin-top: 4px; padding: 0; border: 0; box-shadow: none; }
+  .cv-colonnes { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 28px; font-size: .8125rem; line-height: 1.38; }
+  .cv-colonne h3, .cv-colonnes > .cv-colonne + .cv-colonne > h3:first-child { margin-top: 7px; padding-bottom: 2px; font-size: 1rem; break-after: avoid; }
+  .cv-colonne > h3:first-child { margin-top: 0; }
+  .cv-lignes > div { padding-block: 3px; break-inside: avoid; }
+  .cv-lignes :is(dt, dd), .cv-liste li { line-height: inherit; }
+  .cv-liste li { padding-block: 0; }
+  .cv-colonne .pastille { min-height: 0; padding-block: 2px; font-size: .75rem; }
+  body:has(.page-contact) .pied { padding-block: 0; font-size: .8125rem; }
+}

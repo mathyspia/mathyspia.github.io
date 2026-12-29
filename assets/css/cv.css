@@ -1,0 +1,45 @@
+/* ---------- L'aperçu du CV (cv.js) ----------
+   Un panneau à droite de l'écran, sur une partie de la page ; sur téléphone, il laisse voir le haut
+   de la page. La feuille s'affiche en entier dans la largeur, on la fait défiler ou on l'agrandit. */
+.cv-fenetre { position: fixed; inset: 0 0 0 auto; width: min(900px, 100vw - 120px); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--blanc); color: var(--encre); box-shadow: -30px 0 80px -40px rgb(18 48 58 / .6); overscroll-behavior: contain; }
+.cv-fenetre[open] { display: flex; flex-direction: column; animation: cv-entree .28s var(--courbe); }
+.cv-fenetre::backdrop { background: rgb(18 48 58 / .42); }
+@keyframes cv-entree { from { opacity: 0; transform: translateX(40px); } }
+
+.cv-fen-tete { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 20px; border-bottom: 1px solid var(--filet); }
+.cv-fen-titre { font: 600 1.5rem/1 var(--titre); letter-spacing: -.01em; }
+.cv-fen-langues { display: flex; flex-wrap: wrap; gap: 4px; }
+.cv-fen-langues button, .cv-fen-zoom, .cv-fen-fermer { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 46px; padding: 6px 12px; border: 0; border-radius: 10px; background: none; color: var(--gris); font-weight: 500; }
+.cv-fen-langues button:hover, .cv-fen-zoom:hover, .cv-fen-fermer:hover { background: var(--eau); color: var(--encre); }
+/* Le CV affiché : souligné de jaune, comme la langue du bandeau */
+.cv-fen-langues button[aria-pressed="true"] { color: var(--encre); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lum); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.cv-fen-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.cv-fen-actions .bouton { min-height: 46px; padding: 8px 20px; }
+.cv-fen-fermer { padding: 6px; }
+.cv-fen-etat { flex: none; max-width: none; padding: 8px 20px; border-bottom: 1px solid var(--filet); background: var(--lum-clair); }
+.cv-fen-etat:empty { padding: 0; border: 0; }
+
+.cv-fen-page { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px; background: var(--eau); }
+.cv-fen-page:focus-visible { outline-offset: -3px; }
+.cv-fen-page img { width: 100%; max-width: none; height: auto; background: var(--blanc); box-shadow: 0 10px 34px -18px rgb(18 48 58 / .6); }
+.cv-fen-page.grand img { width: 165%; }
+.cv-fen-page.attend img { opacity: 0; }
+
+@media (max-width: 820px) {
+  .cv-fenetre { inset: auto 0 0; width: 100%; height: calc(100dvh - 56px); border-radius: 20px 20px 0 0; }
+  .cv-fenetre[open] { animation-name: cv-entree-bas; }
+  .cv-fen-page { padding: 10px; }
+  .cv-fen-page.grand img { width: 230%; }
+}
+@keyframes cv-entree-bas { from { opacity: 0; transform: translateY(40px); } }
+@media (max-width: 620px) {
+  .cv-fen-tete { position: relative; gap: 8px 10px; padding: 12px 14px; }
+  .cv-fen-langues { margin-right: 50px; }
+  .cv-fen-langues button { padding-inline: 8px; }
+  .cv-fen-actions { width: 100%; margin: 0; }
+  .cv-fen-actions .bouton { flex: 1; }
+  .cv-fen-zoom { border: 1.5px solid var(--filet); }
+  .cv-fen-fermer { position: absolute; right: 10px; top: 12px; }
+}
+@media (forced-colors: active) { .cv-fenetre { border: 1px solid CanvasText; } }
+@media print { .cv-fenetre { display: none !important; } }

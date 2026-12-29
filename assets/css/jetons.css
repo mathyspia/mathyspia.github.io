@@ -1,0 +1,65 @@
+/* Jetons de la charte « Le fil conducteur ».
+   Palette « Azur et soleil », choisie le 14 décembre 2026 : fond clair, encre bleu nuit,
+   fil lagon, second brin azur, repères « vous êtes ici » en jaune soleil.
+   Contrastes vérifiés : texte 13,4:1 sur le fond, gris 7,3:1, lagon 4,75:1, blanc sur
+   lagon 4,95:1, texte sur le jaune 10,4:1, second brin 3,5:1 (trait graphique, seuil 3:1).
+   --pale (1,7:1) ne porte jamais seul une information : il dessine ce qui reste à lire. */
+:root {
+  /* Surfaces et textes */
+  --fond: #f8fbfb;
+  --blanc: #ffffff;
+  --papier: #f5f5ef;          /* fond des schémas et des captures, comme une feuille */
+  --encre: #12303a;
+  --gris: #3c5862;
+  --filet: #cfe0e2;
+
+  /* Le fil, et ce qu'il éclaire */
+  --fil: #0e7c86;             /* lagon : premier brin, boutons, jauges */
+  --fil-fonce: #0a5d66;       /* survol des boutons */
+  --fil2: #3d8ad4;            /* azur : second brin, soulignés des liens */
+  --pale: #a9cbcf;            /* fil pas encore lu, nœuds à venir */
+  --eau: #e2f1f2;             /* survol des boutons clairs */
+  --lum: #f7df5d;             /* soleil : tous les « vous êtes ici » */
+  --lum-clair: #fcf6cc;       /* survol d'un repère */
+  --repos: #77939b;           /* jauge au repos, avant la mise sous tension */
+  --secu: #12303a;            /* flèches de la couche sécurité des synoptiques */
+
+  /* Le souffle : trois teintes, toujours en hexadécimal à six chiffres (la brume les lit) */
+  --c1: #b4dde0;
+  --c2: #c1dcfa;
+  --c3: #fbf2ad;
+
+  /* Couches des synoptiques : lagon et soleil très dilués */
+  --syn-energie: #dff0f1;
+  --syn-securite: #fbf5d2;
+  --syn-recharge: #eef4f6;
+
+  /* Interrupteur et focus */
+  --focus: #12303a;
+  --inter-non: #748a92;
+
+  /* Mise en page */
+  --marge: clamp(26px, 5vw, 72px);
+  --largeur: 1296px;
+  --mesure: 42em;
+  --tete-h: 84px;
+
+  /* Typographie */
+  --titre: "National Park", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Radio Canada", system-ui, "Segoe UI", sans-serif;
+
+  /* Mouvement */
+  --courbe: cubic-bezier(.3, .8, .3, 1);
+  --ressort: cubic-bezier(.3, 1.3, .5, 1);
+
+  /* Fondu des photos qui débordent : quelques pour cent seulement, pour ne rien rogner */
+  --fondu: linear-gradient(transparent, #000 6%, #000 93%, transparent);
+
+  /* Les deux brins du fil, dessinés en motif répété (horizontal, puis vertical) */
+  --brin-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M-1 5.4C7.2 1.3 12.8 1.3 20 5S32.8 8.7 41 4.6'/%3E%3C/svg%3E");
+  --brin-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpath d='M-1 4.6C7.2 8.7 12.8 8.7 20 5S32.8 1.3 41 5.4'/%3E%3C/svg%3E");
+  --brin-av: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='60' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M5.4-1C1 10.8 1 19.2 5 30S9 49.2 4.6 61'/%3E%3C/svg%3E");
+  --brin-bv: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='60' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M4.6-1C9 10.8 9 19.2 5 30S1 49.2 5.4 61'/%3E%3C/svg%3E");
+}
+@media (max-width: 1120px) { :root { --tete-h: 70px; } }
+@media (max-width: 385px) { :root { --marge: 18px; } }

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar EV charging station, Mathys Piacentini’s portfolio</title>
+  <meta name="description" content="Stand-alone solar EV charging station (SAÉ 5, BUT 3 GEII ÉMÉ): my control board, its tests, the supervision system, the maintenance plan and what is left to do.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mathys Piacentini’s portfolio">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Solar EV charging station, Mathys Piacentini’s portfolio">
+  <meta property="og:description" content="Stand-alone solar EV charging station (SAÉ 5, BUT 3 GEII ÉMÉ): my control board, its tests, the supervision system, the maintenance plan and what is left to do.">
+  <meta property="og:url" content="https://mathyspia.github.io/en/projet-borne-ve.html">
+  <meta property="og:image" content="https://mathyspia.github.io/assets/img/partage-borne-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://mathyspia.github.io/en/projet-borne-ve.html">
+  <link rel="alternate" hreflang="fr" href="https://mathyspia.github.io/projet-borne-ve.html">
+  <link rel="alternate" hreflang="en" href="https://mathyspia.github.io/en/projet-borne-ve.html">
+  <link rel="alternate" hreflang="x-default" href="https://mathyspia.github.io/projet-borne-ve.html">
+  <link rel="stylesheet" href="../assets/css/polices.css">
+  <link rel="stylesheet" href="../assets/css/jetons.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/gabarit.css">
+  <link rel="stylesheet" href="../assets/css/contenu.css">
+  <link rel="stylesheet" href="../assets/css/cv.css">
+  <link rel="stylesheet" href="../assets/css/visionneuse.css">
+  <link rel="icon" href="../assets/img/icone-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/icone-180.png">
+  <meta name="theme-color" content="#f8fbfb">
+  <script src="../assets/js/debut.js"></script>
+  <script src="../assets/js/brume.js" defer></script>
+  <script src="../assets/js/fil.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/cv.js" defer></script>
+  <script src="../assets/js/visionneuse.js" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.pdf","/*.jpg","/*.png"]}}]},"eagerness":"moderate"}]}</script>
+  <link rel="stylesheet" href="../assets/css/projets.css">
+  <script src="../assets/js/lecteur.js" defer></script>
+  <script src="../assets/js/revisions.js" defer></script>
+  <script src="../assets/js/pret.js" defer blocking="render"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+  <canvas class="brume" aria-hidden="true"></canvas>
+  <canvas class="toile-fil" aria-hidden="true"></canvas>
+  <header class="tete">
+    <div class="grille tete-rang">
+      <a class="marque" href="index.html" data-rubrique="accueil">Mathys Piacentini<span class="masque">, home</span></a>
+      <nav class="menu" aria-label="Main navigation">
+        <span class="menu-fil" aria-hidden="true"><i></i><b></b></span>
+        <ul>
+          <li><a href="index.html" data-rubrique="accueil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a></li>
+          <li><a href="parcours.html" data-rubrique="parcours"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.4 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.6"/></svg><span>Background<span class="long"> &amp; Career plan</span></span></a></li>
+          <li><a href="competences.html" data-rubrique="competences"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-6M12 20V9M19 20V4"/></svg><span>Skills</span></a></li>
+          <li><a href="projets.html" data-rubrique="projets" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg><span>Projects</span></a></li>
+          <li><a href="experiences.html" data-rubrique="experiences"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span>Experience</span></a></li>
+          <li class="menu-demain"><a href="demain.html" data-rubrique="demain"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span><span class="long">What’s </span><b>next</b><span class="long">?</span></span></a></li>
+          <li class="menu-cv"><a href="cv-contact.html" data-rubrique="cv-contact"><span>CV &amp; Contact</span></a></li>
+        </ul>
+      </nav>
+      <a class="tete-cv" href="cv-contact.html" data-rubrique="cv-contact">CV &amp; Contact</a>
+      <p class="langue"><a href="../projet-borne-ve.html" hreflang="fr" lang="fr" aria-label="FR, version française" data-langue>FR</a><span class="langue-ici" aria-current="true"><span class="masque">Version </span>EN<span class="masque">, currently reading</span></span></p>
+    </div>
+  </header>
+  <main id="contenu" class="page-projet" tabindex="-1">
+    <header class="grille page-tete">
+      <nav class="ariane" aria-label="You are here"><ol><li><a href="index.html">Home</a></li><li><a href="projets.html">Projects</a></li><li aria-current="page">Solar EV charging station</li></ol></nav>
+      <div class="page-tete-texte">
+        <h1>Solar EV charging station</h1>
+        <p class="page-sous">SAÉ&nbsp;5 (project module), BUT&nbsp;3, ongoing project</p>
+        <p class="chapeau">A stand-alone solar charging station for electric vehicles, which we are finishing in a team of four. I designed its control board, which communicates with the vehicle.</p>
+      </div>
+      <div class="profondeur" role="group" aria-label="Level of detail"><a class="pas passe" href="index.html#carte-borne">Summary</a><a class="pas passe" href="projets.html#borne">Overview</a><span class="pas" aria-current="step">Full project <small>you are here</small></span></div>
+    </header>
+
+    <div class="grille dossier">
+      <nav class="rail" aria-label="On this page">
+        <p class="rail-compte">Part 1 of 6</p>
+        <span class="rail-fil" aria-hidden="true"><i></i><b></b></span>
+        <ol>
+          <li><a href="#projet"><span class="nom">The need and the team</span> <span class="rail-sous">Who does what</span></a></li>
+          <li><a href="#carte"><span class="nom">My control board</span> <span class="rail-sous">Revision&nbsp;B</span></a></li>
+          <li><a href="#supervision"><span class="nom">Supervision</span> <span class="rail-sous">Analysis and report</span></a></li>
+          <li><a href="#essais"><span class="nom">Testing</span> <span class="rail-sous">With Louis and Nathan</span></a></li>
+          <li><a href="#maintenance"><span class="nom">Maintenance</span> <span class="rail-sous">Plan and inspection</span></a></li>
+          <li><a href="#suite"><span class="nom">What is still to do</span> <span class="rail-sous">Until February&nbsp;2027</span></a></li>
+        </ol>
+      </nav>
+      <div class="dossier-corps">
+        <section id="projet" aria-labelledby="projet-titre">
+          <div class="fiche-tete">
+            <h2 id="projet-titre">The need and the team</h2>
+            <p class="fiche-cadre">In a team of four, taking over from the 2025-2026 cohort</p>
+          </div>
+          <div class="fiche-duo">
+            <div class="fiche-cote">
+            <div class="fiche-texte">
+              <p>The client requires 7&nbsp;kW charging through a Type&nbsp;2 socket, in equipment designed for outdoor use. The 2025-2026 cohort started the charging station. This year, three of us are wiring the cabinet, and my teammates are in charge of the electrical diagrams.</p>
+            </div>
+            <dl class="part-niveau">
+                <div><dt><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>My part, on my own</dt><dd>Control board, revision&nbsp;B, and its test procedure; supervision report; maintenance plan</dd></div>
+                <div><dt><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M6.3 5.8a2.5 2.5 0 0 0-.9 4.7M2.5 17a5 5 0 0 1 2.6-3.7M17.7 5.8a2.5 2.5 0 0 1 .9 4.7M21.5 17a5 5 0 0 0-2.6-3.7"/></svg>As a team</dt><dd>Assembly and testing with Louis and Nathan; socket and screen with Nathan; Raspberry Pi program with Louis; cabinet wiring in a group of three</dd></div>
+                <div><dt><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 9l3-3 3 3 1.7-1.7"/><path d="M14.7 6.3L17 4"/></svg>Tools</dt><dd>KiCad, Raspberry Pi, Python, Cerbo GX</dd></div>
+              </dl>
+            </div>
+            <figure class="trace">
+              <div class="cadre cadre--dessin"><svg class="synoptique" viewBox="0 0 480 451" role="img" focusable="false" aria-label="Diagram of the charging station, in three parts. Energy: the solar panels charge the batteries, which supply the inverter, then the Type 2 socket and the vehicle. Charging: the control board, which I designed on my own, communicates with the vehicle through the socket. Supervision: the Raspberry Pi exchanges data with the Cerbo GX and with the screen made with Nathan, and drives the control board.">
+                <rect class="syn-fond-energie" width="480" height="149"/><rect class="syn-fond-recharge" y="151" width="480" height="148"/><rect class="syn-fond-energie" y="301" width="480" height="150"/>
+                <g class="syn-couche"><text x="20" y="29">Energy</text><text x="20" y="180">Charging</text><text x="20" y="330">Supervision</text></g>
+                <g class="syn-trait syn-energie"><path class="syn-puissance" d="M124 88h62M290 88h62M406 131v32H238v32M290 230h62"/><path d="M124 238h62M130 232l-6 6 6 6M180 232l6 6-6 6"/><path d="M290 248h62M296 242l-6 6 6 6M346 242l6 6-6 6"/><path d="M238 345v-38H100v-26M94 287l6-6 6 6"/><path d="M124 388h62M130 382l-6 6 6 6M180 382l6 6-6 6"/><path d="M290 388h62M296 382l-6 6 6 6M346 382l6 6-6 6"/></g>
+                <g class="syn-bloc"><rect x="20" y="45" width="104" height="86" rx="10"/><rect x="186" y="45" width="104" height="86" rx="10"/><rect x="352" y="45" width="108" height="86" rx="10"/><rect class="syn-ma-part" x="20" y="195" width="104" height="86" rx="10"/><rect x="186" y="195" width="104" height="86" rx="10"/><rect x="352" y="195" width="108" height="86" rx="10"/><rect x="20" y="345" width="104" height="86" rx="10"/><rect x="186" y="345" width="104" height="86" rx="10"/><rect x="352" y="345" width="108" height="86" rx="10"/></g>
+                <g class="syn-icone syn-energie" transform="translate(58 49) scale(1.17)"><path d="M6 4.5h12l3 11H3z"/><path d="M4.5 10h15M10 4.5l-1 11M14 4.5l1 11M12 15.5v4M8.5 19.5h7"/></g>
+                <g class="syn-icone syn-energie" transform="translate(224 53) scale(1.17)"><rect x="3.5" y="7" width="17" height="11.5" rx="1.5"/><path d="M7.5 7V4.5M16.5 7V4.5M6.5 12.5h3.5M14 12.5h3.5M15.75 10.75v3.5"/></g>
+                <g class="syn-icone syn-energie" transform="translate(392 53) scale(1.17)"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4.6 19.4L19.4 4.6M7 8h4M12.5 16c.8-1.8 1.9-1.8 2.5 0s1.700 1.800 2.5 0"/></g>
+                <g class="syn-icone syn-energie" transform="translate(58 199) scale(1.17)"><rect x="3" y="4.5" width="18" height="14" rx="1.5"/><path d="M7 8.5h3v4h4v2.5M17 8.5v.01M7 15v.01"/></g>
+                <g class="syn-icone syn-energie" transform="translate(224 203) scale(1.17)"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 8.5v.01M15.2 8.5v.01M7.5 12v.01M12 12v.01M16.5 12v.01M9.7 15.7v.01M14.3 15.7v.01"/></g>
+                <g class="syn-icone syn-energie" transform="translate(392 203) scale(1.17)"><path d="M3.5 16.5v-4l2.2-5.5h12.6l2.2 5.5v4z"/><path d="M3.5 12.5h17M7 16.5v2M17 16.5v2"/></g>
+                <g class="syn-icone syn-energie" transform="translate(58 355) scale(1.17)"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M6.5 12l3-3 2.8 2.2L17 7"/><path d="M9 20h6M12 16.5V20"/></g>
+                <g class="syn-icone syn-energie" transform="translate(224 349) scale(1.17)"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+                <g class="syn-icone syn-energie" transform="translate(392 355) scale(1.17)"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M7 8h4v4H7zM14 8.5h3.5M14 11.5h3.5"/><path d="M9 20h6M12 16.5V20"/></g>
+                <g class="syn-icone syn-auteur"><g transform="translate(99 199) scale(.9)"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></g><g transform="translate(434 349) scale(.9)"><circle cx="12" cy="8.5" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M6.3 5.8a2.5 2.5 0 0 0-.9 4.7M2.5 17a5 5 0 0 1 2.6-3.7M17.7 5.8a2.5 2.5 0 0 1 .9 4.7M21.5 17a5 5 0 0 0-2.6-3.7"/></g></g>
+                <g class="syn-nom"><text x="72" y="115"><tspan dy="-1.0em">Solar</tspan><tspan x="72" dy="1.0em">panels</tspan></text><text x="238" y="115">Batteries</text><text x="406" y="115">Inverter</text><text x="72" y="265"><tspan dy="-1.0em">Control</tspan><tspan x="72" dy="1.0em">board</tspan></text><text x="238" y="265">T2S socket</text><text x="406" y="265">Vehicle</text><text x="72" y="415">Cerbo GX</text><text x="238" y="415"><tspan dy="-1.0em">Raspberry</tspan><tspan x="238" dy="1.0em">Pi</tspan></text><text x="406" y="415">Screen</text></g>
+              </svg>
+              <ul class="legende-auteurs"><li><svg class="icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>Designed on my own</li><li><svg class="icone" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3"/><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M6.3 5.8a2.5 2.5 0 0 0-.9 4.7M2.5 17a5 5 0 0 1 2.6-3.7M17.7 5.8a2.5 2.5 0 0 1 .9 4.7M21.5 17a5 5 0 0 0-2.6-3.7"/></svg>Made with Nathan</li></ul></div>
+              <figcaption><strong>Exhibit&nbsp;1.</strong> The charging station and my place in the project. Thick line: energy. Thin line: data.</figcaption>
+            </figure>
+          </div>
+          <h3 class="photos-titre">The cabinet in photos</h3>
+          <div class="photos">
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-armoire-facade.jpg"><img src="../assets/img/borne-armoire-facade.jpg" alt="Front of the charging station cabinet: touch screen, power socket and round charging socket" width="720" height="900" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;2.</strong> Front of the cabinet: the screen, a power socket and the charging socket.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-armoire-interieur.jpg"><img src="../assets/img/borne-armoire-interieur.jpg" alt="Inside the cabinet: circuit breakers at the top, blue inverter on the left, relays, Cerbo GX and terminal block" width="720" height="900" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;3.</strong> Inside the cabinet, with the inverter, the protective devices and the Cerbo GX. The 2025-2026 cohort started it, and three of us are continuing the wiring.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="carte" aria-labelledby="carte-titre">
+          <div class="fiche-tete">
+            <h2 id="carte-titre">My control board</h2>
+            <p class="fiche-cadre">Revision&nbsp;B, soldering almost finished</p>
+          </div>
+          <div class="fiche-texte">
+              <p>Before sending power, the charging station must know whether a vehicle is plugged in, whether it is ready and what current the cable can carry. This board reads that on two wires of the socket: the Control Pilot and the Proximity Pilot.</p>
+              <p>Revision&nbsp;A could not work. By going back over the connections in my own schematic, I found seven faults in it. Revision&nbsp;B corrects them: 44&nbsp;components on a 137 × 56&nbsp;mm board, with no errors in the KiCad checks.</p>
+              <p class="projets-lies"><a href="competence-concevoir.html#niveau-3">My component choices</a></p>
+            </div>
+            <figure class="trace trace--lecteur">
+              <div class="lecteur" id="lecteur-carte">
+                <div class="lecteur-vue" role="group" aria-label="Schematic of the control board, to explore block by block and point by point" tabindex="0">
+                  <div class="lecteur-plan"><img src="../assets/img/borne-schema-carte-revB.png" alt="KiCad electronic schematic of the revision&nbsp;B board, in six blocks: ±12&nbsp;V power supply, Raspberry Pi link, Control Pilot generator, Control Pilot measurement, Proximity Pilot measurement and analogue-to-digital converter" width="967" height="630" loading="lazy" decoding="async">
+                    <span class="lecteur-zone" data-cadre="0.7,1,47.4,32.9" style="left:0.7%;top:1%;width:47.4%;height:32.9%"></span>
+                    <span class="lecteur-zone" data-cadre="0.7,36.5,47.4,27.2" style="left:0.7%;top:36.5%;width:47.4%;height:27.2%"></span>
+                    <span class="lecteur-zone" data-cadre="49.8,1,49.3,38.6" style="left:49.8%;top:1%;width:49.3%;height:38.6%"></span>
+                    <span class="lecteur-zone" data-cadre="49.8,41.5,49.3,24.4" style="left:49.8%;top:41.5%;width:49.3%;height:24.4%"></span>
+                    <span class="lecteur-zone" data-cadre="49.8,68.5,49.3,23.8" style="left:49.8%;top:68.5%;width:49.3%;height:23.8%"></span>
+                    <span class="lecteur-zone" data-cadre="0.7,66.4,47.4,32.9" style="left:0.7%;top:66.4%;width:47.4%;height:32.9%"></span>
+                  </div>
+                </div>
+                <div class="lecteur-lecture">
+                  <div aria-live="polite">
+                    <p class="lecteur-compte">Overview</p>
+                    <p class="lecteur-texte" data-defaut="The whole schematic: six blocks that I designed on my own in KiCad. Eleven points on it explain my choices.">The whole schematic: six blocks that I designed on my own in KiCad. Eleven points on it explain my choices.</p>
+                  </div>
+                  <ol class="lecteur-choix">
+                    <li data-bloc="0" data-place="38.6,11.9"><strong>C5 to C8, 10&nbsp;µF and 100&nbsp;nF.</strong> These capacitors smooth the +12&nbsp;V and the −12&nbsp;V. Revision&nbsp;A had none. <span class="lecteur-source">Fault corrected</span></li>
+                    <li data-bloc="1" data-place="15.2,47"><strong>The SPI0 bus.</strong> Revision&nbsp;A used Raspberry Pi pins with no hardware SPI bus: no measurement could be read. Revision&nbsp;B goes through SPI0, shared with the badge reader. <span class="lecteur-source">Fault corrected</span></li>
+                    <li data-bloc="2" data-place="51.5,17.4"><strong>R2, 100&nbsp;kΩ.</strong> If the Raspberry Pi is not driving the board, this resistor holds the signal at −12&nbsp;V: the charging station declares itself unavailable. <span class="lecteur-source">Safety</span></li>
+                    <li data-bloc="2" data-place="65.2,15.3"><strong>U1A, TL082.</strong> It compares the command with 1.65&nbsp;V and outputs +12 or −12&nbsp;V. The standard asks for ±12&nbsp;V, within 0.6&nbsp;V; on the breadboard prototype, we measured ±11.2&nbsp;V. I will take this measurement again on the final board. <span class="lecteur-source">Standard IEC 61851-1 and measurement</span></li>
+                    <li data-bloc="2" data-place="72.4,8.4"><strong>R10, 1&nbsp;kΩ, precision.</strong> The standard requires this source resistor. It also limits the current to about 12&nbsp;mA if the wire touches earth. <span class="lecteur-source">Standard IEC 61851-1, Annex A</span></li>
+                    <li data-bloc="2" data-place="76.4,21.8"><strong>D1, P6KE18CA.</strong> The wire goes out to the vehicle. This diode stops surges that could come back through the cable. Revision&nbsp;A had no protection. <span class="lecteur-source">Fault corrected</span></li>
+                    <li data-bloc="3" data-place="54,57.5"><strong>R11, R14 and R12.</strong> These three resistors add an offset: −12 to +12&nbsp;V becomes 0.40 to 2.85&nbsp;V. The converter reads from 0 to 3.3&nbsp;V. <span class="lecteur-source">Calculation</span></li>
+                    <li data-bloc="3" data-place="67.2,54.5"><strong>U1B, the other half of the TL082.</strong> It was unused in revision&nbsp;A. Wired as a voltage follower, it passes the voltage on without the converter disturbing the divider. <span class="lecteur-source">Fault corrected</span></li>
+                    <li data-bloc="3" data-place="77,57.5"><strong>R16, D3 and D4.</strong> If an abnormal voltage arrives, the resistor limits the current and the two diodes protect the converter input. <span class="lecteur-source">Safety</span></li>
+                    <li data-bloc="4" data-place="53.2,77.8"><strong>R7, 330&nbsp;Ω.</strong> It forms a divider with the resistor fitted in the cable. A 32&nbsp;A cable contains 220&nbsp;Ω; on the breadboard prototype, we read 218 to 219&nbsp;Ω. <span class="lecteur-source">Standards IEC 61851-1 and IEC 62196, and measurement</span></li>
+                    <li data-bloc="5" data-place="16.9,90.9"><strong>Inputs CH2 to CH7.</strong> They are not used: I connected them to 0&nbsp;V so that they do not pick up interference. <span class="lecteur-source">Precaution</span></li>
+                  </ol>
+                  <div class="lecteur-barre">
+                    <div class="lecteur-suite"><button type="button" data-lecteur="precedent">Previous</button><button type="button" data-lecteur="suivant" class="fort">Next block</button></div>
+                    <div class="lecteur-zoom"><button type="button" data-lecteur="moins"><span aria-hidden="true">−</span><span class="masque">Zoom out</span></button><button type="button" data-lecteur="plus"><span aria-hidden="true">+</span><span class="masque">Zoom in</span></button><button type="button" data-lecteur="ensemble">View all</button></div>
+                  </div>
+                </div>
+                <div class="lecteur-cote">
+                  <p class="lecteur-aide">Choose a block, then touch a round point on the schematic: it explains one of my choices.</p>
+                  <ol class="lecteur-etapes">
+                    <li><button type="button" data-zone="0" data-texte="The board receives 5&nbsp;V and generates the +12&nbsp;V and −12&nbsp;V that the signal needs."><span class="num">1</span><span class="nom">±12&nbsp;V power supply</span></button></li>
+                    <li><button type="button" data-zone="1" data-texte="Nine pins connect the board to the Raspberry Pi: commands, measurements and power supply."><span class="num">2</span><span class="nom">Raspberry Pi link</span></button></li>
+                    <li><button type="button" data-zone="2" data-texte="The Control Pilot sends the vehicle a signal between −12 and +12&nbsp;V, at 1&nbsp;kHz."><span class="num">3</span><span class="nom">Control Pilot generator</span></button></li>
+                    <li><button type="button" data-zone="3" data-texte="A divider brings the signal back into the range that the converter can read. This is what revision&nbsp;A was missing."><span class="num">4</span><span class="nom">Control Pilot measurement</span></button></li>
+                    <li><button type="button" data-zone="4" data-texte="A resistor fitted in the cable indicates the current it can carry. The board measures it."><span class="num">5</span><span class="nom">Proximity Pilot measurement</span></button></li>
+                    <li><button type="button" data-zone="5" data-texte="The converter turns these two voltages into numbers for the Raspberry Pi."><span class="num">6</span><span class="nom">Analogue-to-digital converter</span></button></li>
+                  </ol>
+                  <a class="lien lecteur-grand" href="../assets/img/borne-schema-carte-revB.png"><svg class="icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>Open the full-size schematic</span></a>
+                </div>
+              </div>
+              <figcaption><strong>Exhibit&nbsp;4.</strong> Schematic of the control board, revision&nbsp;B, designed in KiCad in six blocks. Calculations and choices: my design file of 10&nbsp;November 2026.</figcaption>
+            </figure>
+          <div class="traces">
+            <figure class="trace trace--large">
+              <div class="cadre cadre--revisions">
+                <div class="revisions">
+                  <div class="rev-vue">
+                    <div class="rev-plan rev-plan--a"><p class="rev-nom">Revision&nbsp;A</p><svg viewBox="0 0 524 400" role="img" aria-label="Revision A. The Control Pilot, from −12 to +12 V, is connected directly to input CH0 of the converter. The divider made of R11, R14 and R12 starts from the same wire, but its output is connected to nothing.">
+                      <g class="rev-fil"><path d="M52 200V320H92M152 320H192M252 320H342"/><path d="M290 320V336M290 372V384"/><path d="M277 384H303M282 390H298M287 396H293"/><path class="rev-coupe" d="M342 311l18 18M360 311l-18 18"/></g>
+                      <path class="rev-defaut" d="M31 200H432"/>
+                      <g class="rev-piece"><rect x="92" y="308" width="60" height="24"/><rect x="192" y="308" width="60" height="24"/><rect x="278" y="336" width="24" height="36"/></g><g class="rev-noeud"><circle cx="52" cy="200" r="6"/><circle cx="290" cy="320" r="6"/></g>
+                      <g class="rev-piece"><circle cx="24" cy="200" r="7"/><rect x="432" y="150" width="80" height="100" rx="8"/></g><text x="4" y="127" class="rev-fort">Control Pilot</text><text x="4" y="151">−12 to +12 V</text><text x="446" y="207">CH0</text><text x="512" y="138" text-anchor="end" class="rev-fort">MCP3008</text><text x="232" y="184" text-anchor="middle" class="rev-fort">connected directly</text><text x="122" y="298" text-anchor="middle">R11</text><text x="122" y="354" text-anchor="middle">33 kΩ</text><text x="222" y="298" text-anchor="middle">R14</text><text x="222" y="354" text-anchor="middle">8.2 kΩ</text><text x="314" y="361">R12, 10 kΩ</text><text x="370" y="326" class="rev-fort">leads nowhere</text>
+                    </svg></div>
+                    <div class="rev-plan rev-plan--b"><p class="rev-nom">Revision&nbsp;B</p><svg viewBox="0 0 524 400" role="img" aria-label="Revision B. The Control Pilot goes through an offset divider, R11, R14 and R12, then through a voltage follower and resistor R16. Two diodes protect input CH0 of the converter.">
+                      <g class="rev-fil"><path d="M31 200H62M122 200H215M275 200H296M352 200H432"/><path d="M155 200V146M155 98V74M155 200V252M155 300V326"/><path d="M380 200V170M380 146V116M380 200V230M380 254V284"/><path d="M155 74V60M147 68L155 60L163 68"/><path d="M380 116V102M372 110L380 102L388 110"/><path d="M142 326H168M147 332H163M152 338H158"/><path d="M367 284H393M372 290H388M377 296H383"/><path d="M285 200V262H203V214H215"/></g>
+                      <g class="rev-piece"><rect x="62" y="188" width="60" height="24"/><rect x="143" y="98" width="24" height="48"/><rect x="143" y="252" width="24" height="48"/><path d="M215 166V234L275 200Z"/><rect x="296" y="188" width="56" height="24"/><path d="M368 170H392L380 146ZM368 146H392M368 254H392L380 230ZM368 230H392"/></g><g class="rev-noeud"><circle cx="155" cy="200" r="6"/><circle cx="285" cy="200" r="6"/><circle cx="380" cy="200" r="6"/></g>
+                      <g class="rev-piece"><circle cx="24" cy="200" r="7"/><rect x="432" y="150" width="80" height="100" rx="8"/></g><text x="4" y="127" class="rev-fort">Control Pilot</text><text x="4" y="151">−12 to +12 V</text><text x="446" y="207">CH0</text><text x="512" y="138" text-anchor="end" class="rev-fort">MCP3008</text><text x="92" y="184" text-anchor="middle">R11</text><text x="92" y="234" text-anchor="middle">270 kΩ</text><text x="155" y="50" text-anchor="middle">+3.3 V</text><text x="176" y="118">R14</text><text x="176" y="141">56 kΩ</text><text x="176" y="290">R12</text><text x="176" y="313">68 kΩ</text><text x="238" y="170" class="rev-fort">Follower</text><text x="324" y="236" text-anchor="middle">R16</text><text x="324" y="260" text-anchor="middle">4.7 kΩ</text><text x="380" y="92" text-anchor="middle">+3.3 V</text><text x="400" y="270">D3, D4</text>
+                    </svg></div>
+                  </div>
+                  <div class="rev-commande" hidden><button type="button" data-rev="0" aria-pressed="true">Revision&nbsp;A</button><input type="range" min="0" max="100" value="0" step="5" aria-label="Go from revision A to revision B"><button type="button" data-rev="100" aria-pressed="false">Revision&nbsp;B</button></div>
+                  <div class="rev-textes"><p class="rev-texte rev-texte--a"><strong>Revision&nbsp;A, the fault.</strong> The signal goes straight into the converter, which only accepts 0 to 3.3&nbsp;V. It stays stuck between −0.6 and +3.9&nbsp;V: the vehicle never receives the right signal. The divider meant to adapt it is connected to nothing.</p><p class="rev-texte rev-texte--b"><strong>Revision&nbsp;B, the correction.</strong> The divider, recalculated, brings −12 to +12&nbsp;V between 0.40 and 2.85&nbsp;V. A voltage follower, a resistor and two diodes protect the input.</p></div>
+                </div>
+              </div>
+              <figcaption><strong>Exhibit&nbsp;5.</strong> The main fault and its correction, redrawn from my two KiCad schematics, simplified. The voltages are calculated.</figcaption>
+            </figure>
+          </div>
+          <h3 class="photos-titre">The manufacturing in photos</h3>
+          <div class="photos">
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-carte-revB-laser.jpg"><img src="../assets/img/borne-carte-revB-laser.jpg" alt="Red beam on the printed circuit board, inside the laser machine" width="1280" height="800" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;6.</strong> Manufacturing the printed circuit board on the laser machine. Photo: Nathan.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-carte-revB-gravee.jpg"><img src="../assets/img/borne-carte-revB-gravee.jpg" alt="Copper printed circuit board of the control board, tracks engraved, without components" width="1280" height="800" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;7.</strong> The printed circuit of my board, revision&nbsp;B, engraved, before the components are mounted. Photo: Nathan.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="supervision" aria-labelledby="supervision-titre">
+          <div class="fiche-tete">
+            <h2 id="supervision-titre">Supervision</h2>
+            <p class="fiche-cadre">Report dated 9&nbsp;December&nbsp;2026, implementation in progress</p>
+          </div>
+          <div class="fiche-duo">
+            <div class="fiche-texte">
+              <p>Three devices exchange their data: the Cerbo GX, the Raspberry Pi and the screen.</p>
+              <p>While studying what we had been handed, I found three address maps that contradicted each other, and data that the screen was reading even though it did not exist. My report brings together this analysis and the configuration of the link.</p>
+            </div>
+            <figure class="trace">
+              <div class="cadre cadre--image cadre--petite"><a class="voir" href="../assets/img/borne-ihm-flux-energie.png"><img src="../assets/img/borne-ihm-flux-energie.png" alt="Screen “Where does the energy for your charge come from”: panels, battery and inverter connected to the charging station by arrows" width="640" height="480" loading="lazy" decoding="async" style="width: 640px"></a></div>
+              <figcaption><strong>Exhibit&nbsp;8.</strong> Energy flow screen of the charging station, made with Nathan. The values will be displayed once the link is in service.</figcaption>
+            </figure>
+          </div>
+          <h3 class="photos-titre">The screen and the badge reader in photos</h3>
+          <div class="photos">
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-ecran-disponible.jpg"><img src="../assets/img/borne-ecran-disponible.jpg" alt="Schneider touch screen switched on: “Charging station status, available. Present your RFID badge to start”" width="1200" height="577" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;9.</strong> Detail of the charging station’s home screen, shown on the Schneider terminal. Photo: Nathan.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-lecteur-rfid.jpg"><img src="../assets/img/borne-lecteur-rfid.jpg" alt="Small blue RFID-RC522 module, with its printed antenna and its connecting wires" width="800" height="800" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;10.</strong> RFID badge reader, used to start charging.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="essais" aria-labelledby="essais-titre">
+          <div class="fiche-tete">
+            <h2 id="essais-titre">Testing</h2>
+            <p class="fiche-cadre">With Louis and Nathan</p>
+          </div>
+          <div class="fiche-texte borne-recit">
+            <p><strong>On 7&nbsp;October&nbsp;2026</strong>, we tested the components of the charging station one by one. They all worked. Once everything was wired together, the motor that locks the socket no longer turned. We identified and described this fault.</p>
+            <p><strong>For my board</strong>, I wrote a seven-step procedure, with an expected value at each step. On the breadboard prototype, with Louis and Nathan, the board correctly recognised the vehicle states. The voltages are, however, lower than expected, for example 7.9&nbsp;V instead of 9&nbsp;V. I will keep an eye on this on the final board.</p>
+            <p class="projets-lies"><a href="competence-verifier.html#niveau-3">The seven steps and their values</a></p>
+          </div>
+          <div class="traces">
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-maquette-raspberry.jpg"><img src="../assets/img/borne-maquette-raspberry.jpg" alt="Breadboard carrying the control board circuits, connected by wires to a Raspberry Pi" width="1200" height="900" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;11.</strong> Breadboard prototype of the control board, revision&nbsp;B, assembled and tested with Louis and Nathan. Photo: Louis.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-mesures-etat-B.jpg"><img src="../assets/img/borne-mesures-etat-B.jpg" alt="Charge controller screen: state B, vehicle connected, high voltage of 8.05&nbsp;V, 32&nbsp;A cable, modulation at 1&nbsp;kHz" width="1400" height="640" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;12.</strong> Measurements of 15&nbsp;December&nbsp;2026: the board recognises a connected vehicle and a 32&nbsp;A cable. The voltage, 8.05&nbsp;V, remains below the expected 9&nbsp;V. Photo: Nathan.</figcaption>
+            </figure>
+          </div>
+          <h3 class="photos-titre">The tests in photos</h3>
+          <div class="photos">
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-prise-cablage.jpg"><img src="../assets/img/borne-prise-cablage.jpg" alt="Back of the charging socket: red and blue power cables, thin communication wires and locking unit" width="960" height="1200" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;13.</strong> Wiring of the charging socket, seen from the back, with the motor that locks it. Photo: Nathan.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-testeur-fi200.jpg"><img src="../assets/img/borne-testeur-fi200.jpg" alt="Black FI 200 tester, with its two setting knobs and its type 2 charging plug" width="960" height="1200" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;14.</strong> FI 200 tester: it simulates an electric vehicle plugged into the charging station.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-console-essais-maquette.jpg"><img src="../assets/img/borne-console-essais-maquette.jpg" alt="Test script console: states A, B, C and D of the simulated vehicle, Control Pilot voltage, cable resistance and modulation" width="403" height="296" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;15.</strong> Test script console during these tests: simulated vehicle states, voltages and cable resistance.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-oscilloscope-cp.jpg"><img src="../assets/img/borne-oscilloscope-cp.jpg" alt="Oscilloscope screen: yellow square wave, frequency of 1&nbsp;kHz" width="1200" height="900" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;16.</strong> Control Pilot signal on the oscilloscope, on 17&nbsp;November&nbsp;2026. It repeats a thousand times per second, as planned.</figcaption>
+            </figure>
+            <figure class="trace">
+              <div class="cadre cadre--image"><a class="voir" href="../assets/img/borne-armoire-sous-tension.jpg"><img src="../assets/img/borne-armoire-sous-tension.jpg" alt="Open cabinet switched on, green indicator lit, with the breadboard of the control board inside" width="1200" height="900" loading="lazy" decoding="async"></a></div>
+              <figcaption><strong>Exhibit&nbsp;17.</strong> The cabinet switched on, green indicator lit, with the breadboard prototype assembled with Louis and Nathan. Photo: Nathan.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="maintenance" aria-labelledby="maintenance-titre">
+          <div class="fiche-tete">
+            <h2 id="maintenance-titre">Maintenance</h2>
+            <p class="fiche-cadre">Plan written, inspection still to be carried out on the real charging station</p>
+          </div>
+          <div class="fiche-duo">
+            <div class="fiche-texte">
+              <p>The 2025-2026 cohort had left a list of thirteen tasks. I turned it into a maintenance plan: inspections, durations, costs and procedure.</p>
+              <p>It comes to about €1,060 per year, for 20&nbsp;hours of inspection and €60 of consumables. This amount depends on assumptions that my teacher still has to validate: hourly rate, use of the charging station, value of the energy and delivery times.</p>
+              <p class="projets-lies"><a href="competence-maintenir.html#niveau-2">The cost of a breakdown</a></p>
+            </div>
+            <figure class="trace">
+              <div class="cadre cadre--suite"><ol class="suite"><li><strong>Notify users, display “out of service”</strong></li><li><strong>Lock out and verify the absence of voltage</strong></li><li><strong>Check terminal tightness, clean grilles and filters</strong></li><li><strong>Re-energise, in reverse order</strong></li><li><strong>Test the RCD, read the surge protector indicator</strong></li><li><strong>Test the control board with a simulated vehicle</strong></li><li><strong>Test the socket locking</strong></li><li><strong>Try an authorised badge, a refused badge, the emergency stop</strong></li><li><strong>Check the alarms, back up the SD card</strong></li><li><strong>Return to service and fill in the inspection sheet</strong></li></ol></div>
+              <figcaption><strong>Exhibit&nbsp;18.</strong> My quarterly inspection procedure, in ten steps and two hours, for a qualified technician.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="suite" aria-labelledby="suite-titre">
+          <div class="fiche-tete">
+            <h2 id="suite-titre">What is still to do</h2>
+            <p class="fiche-cadre">End of the project: 26&nbsp;February&nbsp;2027</p>
+          </div>
+          <div class="fiche-duo">
+            <div>
+              <h3>Next steps</h3>
+              <ol class="suite">
+                <li class="suite-reste"><strong>Finish my drilling layout</strong><span>The cabinet wiring depends on it</span></li>
+                <li class="suite-reste"><strong>Finish and test the final board</strong><span>The soldering is almost finished; tests with Louis and Nathan</span></li>
+                <li class="suite-reste"><strong>Commission the board in the charging station</strong></li>
+                <li class="suite-reste"><strong>Carry out the maintenance inspection</strong></li>
+                <li class="suite-reste"><strong>Plan my part and formalise compliance</strong><span>I am missing these two documents</span></li>
+              </ol>
+            </div>
+            <div class="preuves">
+              <h3>What this project shows</h3>
+              <ul>
+                <li><a class="pastille" href="competence-concevoir.html#niveau-3"><svg class="icone" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 21V3l18 18H3z"/><path d="M7 17v-4l4 4H7z"/><path d="M14 3h7v7"/><path d="M17.5 3v3.5M21 6.5h-3.5"/></svg><span>Design <span class="niv">L3</span><span class="visuellement-masque">, level&nbsp;3</span></span></a><p>A board designed from the specification and the standard.</p></li>
+                <li><a class="pastille" href="competence-verifier.html#niveau-3"><svg class="icone" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 20l5.5-5.5"/><path d="M9.5 14.5l2-2 4.5-4.5a2.1 2.1 0 0 0-3-3L8.5 9.5l-2 2z"/><path d="M15 4l5 5"/><path d="M3 21l1-1"/></svg><span>Verify <span class="niv">L3</span><span class="visuellement-masque">, level&nbsp;3</span></span></a><p>A fault explained and corrected, then a test procedure.</p></li>
+                <li><a class="pastille" href="competence-maintenir.html#niveau-2"><svg class="icone" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 1.3-1.3a4 4 0 0 0-5-5L3 9l3-3 3 3 1.7-1.7"/><path d="M14.7 6.3L17 4"/></svg><span>Maintain <span class="niv">L2</span><span class="visuellement-masque">, level&nbsp;2</span></span></a><p>A costed maintenance plan and an inspection procedure.</p></li>
+                <li><a class="pastille" href="competence-installer.html#niveau-2"><svg class="icone" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8"/><path d="M12.5 13.5l-2 3h3l-2 3"/></svg><span>Install <span class="niv">L2</span><span class="visuellement-masque">, level&nbsp;2</span></span></a><p>A commissioning procedure and revision tracking.</p></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="grille visite" aria-label="Continue the tour">
+      <a class="bouton bouton-clair" href="projets.html"><svg class="icone" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All projects</a>
+      <a class="visite-suite" href="projet-s3cs.html"><span class="visite-quoi">Next project</span><span class="visite-nom">S3CS</span></a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="grille pied-grille">
+      <div class="pied-identite">
+        <p class="pied-nom">Mathys Piacentini</p>
+        <p>Skills portfolio, BUT&nbsp;GEII, IUT&nbsp;of&nbsp;Toulon</p>
+        <p class="pied-maj">Updated on 29 December 2026</p>
+        <p class="pied-cv"><a href="../assets/docs/cv-mathys-piacentini-en.pdf" data-cv><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>View my CV</a></p>
+      </div>
+      <nav class="pied-plan" id="plan-du-site" aria-label="Site map">
+        <ul>
+          <li><a href="index.html" data-rubrique="accueil">Home</a></li>
+          <li><a href="parcours.html" data-rubrique="parcours">Background &amp; Career plan</a></li>
+          <li><a href="competences.html" data-rubrique="competences">Skills</a></li>
+          <li><a href="projets.html" data-rubrique="projets" aria-current="true">Projects</a></li>
+          <li><a href="experiences.html" data-rubrique="experiences">Experience</a></li>
+          <li><a href="demain.html" data-rubrique="demain">What’s next?</a></li>
+          <li><a href="cv-contact.html" data-rubrique="cv-contact">CV &amp; Contact</a></li>
+          <li><a href="mentions-legales.html" data-rubrique="mentions-legales">Legal notice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="cv-fenetre" aria-label="My CV">
+    <div class="cv-fen-tete">
+      <p class="cv-fen-titre">My CV</p>
+      <div class="cv-fen-langues" role="group" aria-label="Choose the CV" data-cv-liste><button type="button" lang="fr" aria-pressed="false" data-pdf="../assets/docs/cv-mathys-piacentini.pdf" data-image="../assets/img/cv-mathys-piacentini-fr.jpg" data-fichier="CV-Mathys-Piacentini.pdf" data-alt="Mathys Piacentini’s CV (Français). Its key points are also written out on the CV &amp; Contact page.">Français</button><button type="button" lang="en" aria-pressed="true" data-pdf="../assets/docs/cv-mathys-piacentini-en.pdf" data-image="../assets/img/cv-mathys-piacentini-en.jpg" data-fichier="CV-Mathys-Piacentini-EN.pdf" data-alt="Mathys Piacentini’s CV (English). Its key points are also written out on the CV &amp; Contact page.">English</button></div>
+      <div class="cv-fen-actions">
+        <button type="button" class="cv-fen-zoom" aria-pressed="false" data-cv-zoom><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg><span>Zoom in</span></button>
+        <a class="bouton" href="../assets/docs/cv-mathys-piacentini-en.pdf" download="CV-Mathys-Piacentini-EN.pdf" data-cv-telecharger><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path class="fleche" d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>Download</a>
+        <button type="button" class="cv-fen-fermer" aria-label="Close the CV preview" data-cv-fermer><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <p class="cv-fen-etat" role="status"></p>
+    <div class="cv-fen-page" role="region" aria-label="CV preview" tabindex="0"><img src="../assets/img/cv-mathys-piacentini-en.jpg" alt="My CV" width="1500" height="2122" loading="lazy"></div>
+  </dialog>
+</body>
+</html>

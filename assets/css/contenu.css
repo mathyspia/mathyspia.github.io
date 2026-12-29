@@ -1,0 +1,351 @@
+/* ---------- Contenus partagés : preuves, cadres, tableaux, schémas ----------
+   Charte « Le fil conducteur ». Un cadre est une feuille blanche posée sur la brume : tableaux,
+   photos et schémas gardent un fond opaque pour rester lisibles. Le lagon (--fil) marque ce qui
+   est fait ou cliquable, le soleil (--lum) ce qui est en cours ou reste à faire. */
+
+/* ---------- Pastilles de compétence : « Concevoir N3 », le nom entier à toute taille ---------- */
+.pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+.pastille { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 16px 4px 12px; border: 1.5px solid var(--filet); border-radius: 22px; background: var(--blanc); color: var(--encre); font-size: 1rem; font-weight: 500; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: border-color .15s, background-color .15s; }
+.pastille .icone { width: 18px; height: 18px; color: var(--fil); }
+.pastille .niv { color: var(--fil-fonce); font-weight: 700; font-variant-numeric: tabular-nums; }
+a.pastille:hover { border-color: var(--fil); background: var(--eau); }
+
+/* ---------- Jauge à dix segments : la valeur est toujours écrite à côté ----------
+   <span class="jauge" style="--n:7.5" aria-hidden="true"> et dix <i></i> ; un demi-segment est possible. */
+.jauge { --n: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.jauge i { --allume: clamp(0, var(--n) * var(--marche, 1) - var(--i), 1); position: relative; border-radius: 3px; background: var(--eau); box-shadow: inset 0 0 0 1px var(--filet); }
+.jauge i:nth-child(1) { --i: 0; } .jauge i:nth-child(2) { --i: 1; } .jauge i:nth-child(3) { --i: 2; } .jauge i:nth-child(4) { --i: 3; } .jauge i:nth-child(5) { --i: 4; }
+.jauge i:nth-child(6) { --i: 5; } .jauge i:nth-child(7) { --i: 6; } .jauge i:nth-child(8) { --i: 7; } .jauge i:nth-child(9) { --i: 8; } .jauge i:nth-child(10) { --i: 9; }
+.jauge i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--allume) * 100%); border-radius: inherit; background: var(--fil); opacity: calc(var(--allume) * 100); }
+
+/* Ligne de niveau : N1, la jauge, 75 %. Toute la ligne est un lien. */
+.niveau { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 44px; margin-inline: -8px; padding-inline: 8px; border-radius: 12px; color: var(--encre); text-decoration: none; }
+.niveau .nom { color: var(--fil-fonce); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.niveau .valeur { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+a.niveau:hover { background: var(--eau); }
+a.niveau:hover .nom { text-decoration: underline; text-underline-offset: 4px; }
+a.niveau:focus-visible { outline-offset: -2px; }
+
+/* ---------- Traces et cadres ---------- */
+.traces { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 30px; margin-top: 24px; }
+.trace { display: grid; align-content: start; gap: 12px; min-width: 0; margin: 0; }
+.trace figcaption { max-width: var(--mesure); color: var(--gris); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.trace figcaption strong { color: var(--encre); font-weight: 600; }
+.cadre { container-type: inline-size; overflow: hidden; border: 1px solid var(--filet); border-radius: 20px; background: var(--blanc); padding: 10px 22px; box-shadow: 0 24px 48px -36px rgb(18 48 58 / .35); }
+.cadre--image, .cadre--dessin, .cadre--chaines { padding: 0; }
+.cadre--dessin > svg, .cadre--image img { width: 100%; height: auto; }
+.cadre--petite img, .cadre--console img { width: auto; max-width: 100%; margin-inline: auto; }
+.cadre--console { background: var(--encre); }
+.cadre--plage { padding: 28px 24px; }
+.cadre--barres { padding-block: 18px; }
+.cadre--suite { padding: 18px 22px 10px; }
+.cadre--dessin .legende-auteurs { padding: 12px 20px 14px; border-top: 1px solid var(--filet); }
+/* Galerie de photos (« photos » : le nom « galerie » est celui des projets de l'accueil) : les photos qui complètent les preuves, en petit ; chacune s'ouvre en grand (visionneuse.js) */
+.photos-titre { margin-top: 44px; }
+.dossier-corps .photos-titre { margin-bottom: 16px; font-size: 1.3rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 45%), 1fr)); gap: 28px 20px; }
+.photos .trace { gap: 10px; }
+.photos .cadre { border-radius: 14px; }
+.photos .cadre--image img { aspect-ratio: 4 / 3; object-fit: cover; }
+.photos .trace figcaption { font-size: .98rem; line-height: 1.42; }
+.photos .emplacement-photo { aspect-ratio: 4 / 3; padding: 10px; border-radius: 14px; font-size: .98rem; line-height: 1.3; }
+/* Photo d'appui : une petite photo réelle, sa légende à côté, sous des preuves écrites */
+.appui { grid-column: 1 / -1; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; gap: 24px; }
+.appui .cadre { border-radius: 14px; }
+.appui .cadre--image img { max-height: 15rem; object-fit: cover; }
+
+/* Baie : une photo qui déborde jusqu'au bord de l'écran. Le fil la coupe (site.js), un léger
+   fondu l'adoucit en haut et en bas ; la photo dépasse de 12 px pour suivre le curseur. */
+.baie { position: relative; z-index: 1; overflow: hidden; -webkit-mask: var(--fondu); mask: var(--fondu); }
+.baie img { position: absolute; left: -12px; top: -12px; width: calc(100% + 24px); height: calc(100% + 24px); max-width: none; object-fit: cover; }
+
+/* Emplacement d'une photo encore à prendre : pointillés, comme tout ce qui reste à venir */
+.emplacement-photo { display: grid; place-items: center; align-content: center; gap: 10px; aspect-ratio: 16 / 10; padding: 22px; border: 3px dotted var(--fil); border-radius: 20px; background: var(--blanc); color: var(--gris); text-align: center; }
+.emplacement-photo .icone { width: 34px; height: 34px; color: var(--fil); }
+.emplacement-photo--portrait { aspect-ratio: 4 / 5; }
+.trace .emplacement-photo { color: var(--encre); }
+
+@media (min-width: 48rem) {
+  .traces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trace--large { grid-column: 1 / -1; }
+  .traces--inegales { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+@media (min-width: 64rem) {
+  .traces--trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .traces--suite > .trace:has(.suite) { grid-row: span 2; }
+}
+
+/* ---------- Tableaux : un tableau de trois colonnes devient une fiche par ligne dans un cadre étroit ---------- */
+.tableau { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.tableau th, .tableau td { padding: 12px 16px 12px 0; border-top: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.tableau :is(th, td):last-child { padding-right: 0; }
+.tableau thead th { border-top: 0; border-bottom: 2.5px solid var(--fil); color: var(--encre); font-size: .95rem; font-weight: 600; }
+.tableau thead + tbody tr:first-child > * { border-top: 0; }
+.tableau tbody th { font-weight: 600; }
+.tableau:not(.tableau--replie) tbody th { width: 46%; }
+.cellule-nom { display: none; }
+@container (max-width: 35.99rem) {
+  .tableau--replie, .tableau--replie tbody, .tableau--replie tr, .tableau--replie th, .tableau--replie td { display: block; }
+  .tableau--replie thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tableau--replie tr { padding-block: 12px; border-top: 1px solid var(--filet); }
+  .tableau--replie tbody tr:first-child { border-top: 0; }
+  .tableau--replie tbody :is(th, td) { padding: 0; border: 0; }
+  .tableau--replie tbody td { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+  .cellule-nom { display: block; color: var(--gris); }
+}
+@container (max-width: 14.99rem) {
+  .tableau, .tableau tbody, .tableau tr, .tableau th, .tableau td { display: block; }
+  .tableau:not(.tableau--replie) tbody th { width: auto; padding-bottom: 0; }
+  .tableau:not(.tableau--replie) tbody td { padding-top: 2px; border-top: 0; }
+  .tableau:not(.tableau--replie) thead { display: none; }
+  .tableau--replie tbody td { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@container (min-width: 36rem) { .tableau--essais tbody th { width: 27%; } }
+.tableau--calcul { align-self: start; }
+.tableau--calcul tbody tr:last-child:has(.part) :is(th, td) { border-top: 2px solid var(--gris); }
+.part { display: grid; grid-template-columns: minmax(4.5rem, 6rem) 3.75rem; align-items: center; gap: 12px; }
+.part .jauge { gap: 2px; height: 8px; }
+.part-valeur { font-weight: 600; white-space: nowrap; }
+
+/* Faits clés : le nom à gauche, la valeur en grand à droite */
+.faits-cles { margin: 0; }
+.faits-cles > div { display: grid; grid-template-columns: minmax(min-content, 1fr) auto; align-items: center; gap: 4px 16px; padding-block: 14px; border-top: 1px solid var(--filet); }
+.faits-cles > div:first-child { border-top: 0; }
+.faits-cles dt { font-weight: 600; }
+.faits-cles dd { margin: 0; text-align: right; }
+.faits-cles dd strong { display: block; color: var(--fil-fonce); font: 600 1.6rem/1.15 var(--titre); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.faits-cles dd span { color: var(--gris); font-size: .95rem; }
+
+/* Suite d'étapes : un vrai ordre, donc des numéros, reliés par un fil */
+.suite { counter-reset: etape; }
+.suite li { counter-increment: etape; position: relative; min-height: 2.7rem; padding: 8px 0 10px 50px; line-height: 1.45; }
+.suite li::before { content: counter(etape); position: absolute; top: 4px; left: 0; display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--fil); border-radius: 50%; background: var(--blanc); color: var(--fil-fonce); font: 600 1.05rem/1 var(--titre); font-variant-numeric: tabular-nums; }
+.suite li:not(:last-child)::after { content: ""; position: absolute; top: 40px; bottom: -4px; left: 16px; width: 2px; background: var(--pale); }
+.suite strong { display: block; font-weight: 600; }
+.suite li > span { display: block; color: var(--gris); }
+.suite .suite-reste::before { border-style: dotted; border-width: 3.5px; color: var(--encre); background: var(--lum-clair); }
+
+/* Deux versions de la même chaîne de mesure : le défaut, puis la correction */
+.chaine { padding: 18px 22px 22px; background: var(--syn-energie); }
+.chaine--defaut { background: var(--syn-securite); }
+.chaine-nom { display: flex; flex-wrap: wrap; gap: 0 12px; font-weight: 600; }
+.chaine-nom span { color: var(--gris); font-weight: 400; }
+.chaine ol { --trait: var(--fil); display: grid; gap: 28px; margin-top: 12px; }
+.chaine--defaut ol { --trait: var(--gris); }
+.chaine li { position: relative; padding: 10px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--blanc); line-height: 1.35; }
+.chaine li strong { display: block; font-weight: 600; }
+.chaine li > span { color: var(--gris); font-size: .95rem; }
+.chaine li + li::before { content: ""; position: absolute; left: 24px; top: -28px; height: 28px; width: 2px; background: var(--trait); }
+.chaine li + li::after { content: ""; position: absolute; left: 21px; top: -12px; width: 8px; height: 8px; border: solid var(--trait); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@container (min-width: 44rem) {
+  .chaine ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .chaine--defaut li:last-child { grid-column: 4; }
+  .chaine li + li::before { left: -40px; top: 50%; width: 40px; height: 2px; }
+  .chaine--defaut li + li::before { left: calc(-200% - 120px); width: calc(200% + 120px); }
+  .chaine li + li::after { left: -12px; top: calc(50% - 3px); transform: rotate(-45deg); }
+}
+
+/* Révision A contre révision B (revisions.js) : deux schémas superposés, un curseur découvre le second.
+   Sans JavaScript, ils restent l'un sous l'autre. */
+.cadre--revisions { padding: 0; }
+.rev-vue { display: grid; }
+.rev-plan { padding: 14px 18px 62px; background: var(--syn-securite); }
+.rev-plan--b { background: var(--syn-energie); }
+.rev-nom { font: 600 1.35rem/1.2 var(--titre); }
+.rev-plan svg { display: block; width: 100%; height: auto; margin-top: 2px; fill: none; stroke: var(--gris); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rev-plan--b svg { stroke: var(--fil); }
+.rev-plan text { fill: var(--encre); stroke: none; font: 500 21px var(--texte); }
+.rev-plan .rev-fort { font-weight: 600; }
+.rev-piece { fill: var(--blanc); stroke: var(--encre); }
+.rev-noeud { fill: var(--gris); stroke: none; }
+.rev-plan--b .rev-noeud { fill: var(--fil); }
+.rev-defaut { stroke: var(--encre); stroke-width: 6; }
+.rev-coupe { stroke: var(--encre); stroke-width: 4; }
+.rev-textes { display: grid; align-content: center; gap: 18px; padding: 20px 22px 24px; }
+.rev-texte { padding-left: 18px; border-left: 5px solid var(--lum); line-height: 1.5; text-wrap: pretty; }
+.rev-texte--b { border-left-color: var(--fil); }
+.rev-texte strong { display: block; font-weight: 600; }
+.rev-actif .rev-vue { position: relative; overflow: hidden; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.rev-actif .rev-plan { grid-area: 1 / 1; }
+.rev-actif .rev-plan--b { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+.rev-ligne { position: absolute; inset: 0 auto 0 var(--p, 0%); width: 3px; margin-left: -1.5px; background: var(--encre); opacity: 0; }
+.rev-entre .rev-ligne { opacity: 1; }
+.rev-prise { position: absolute; bottom: 14px; left: clamp(36px, var(--p, 0%), calc(100% - 36px)); display: grid; place-items: center; width: 48px; height: 48px; margin-left: -24px; border: 2.5px solid var(--encre); border-radius: 50%; background: var(--blanc); }
+.rev-prise svg { width: 26px; height: 26px; fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rev-commande { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 4px 14px; padding: 10px 18px 4px; }
+.rev-commande[hidden] { display: none; }
+.rev-commande input { grid-area: 1 / 1 / 2 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0; background: none; cursor: ew-resize; }
+.rev-commande input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--fil) var(--p, 0%), var(--pale) 0); }
+.rev-commande input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--fil) var(--p, 0%), var(--pale) 0); }
+.rev-commande input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border: 3px solid var(--fil); border-radius: 50%; background: var(--blanc); }
+.rev-commande input::-moz-range-thumb { box-sizing: border-box; width: 30px; height: 30px; border: 3px solid var(--fil); border-radius: 50%; background: var(--blanc); }
+.rev-commande button { min-height: 48px; padding: 8px 20px; border: 2px solid var(--fil); border-radius: 24px; background: var(--blanc); font-weight: 600; transition: background-color .15s; }
+.rev-commande button:hover { background: var(--eau); }
+.rev-commande button[aria-pressed="true"] { border-color: var(--encre); background: var(--lum); }
+@container (min-width: 44rem) {
+  .revisions { display: grid; grid-template: "vue textes" 1fr "commande commande" / minmax(0, 1.5fr) minmax(0, 1fr); }
+  .rev-vue { grid-area: vue; } .rev-textes { grid-area: textes; padding: 24px 28px; }
+  .rev-commande { grid-area: commande; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; padding: 14px 18px; border-top: 1px solid var(--filet); }
+  .rev-commande input { grid-area: auto; }
+  .rev-plan { padding-bottom: 18px; } .rev-plan text { font-size: 17px; }
+}
+
+/* Plage de tension : la mesure dans sa tolérance, échelle de 200 à 260 V */
+.plage { --de: calc((207 - 200) / 60 * 100%); --a: calc((253 - 200) / 60 * 100%); }
+.plage-mesure { margin-left: calc((239 - 200) / 60 * 100% - 2px); line-height: 1.3; }
+.plage-mesure strong { display: block; color: var(--fil-fonce); font: 600 1.3rem/1.2 var(--titre); white-space: nowrap; }
+@container (max-width: 14.99rem) { .plage-mesure { margin-left: 0; text-align: right; } }
+.plage-axe { position: relative; height: 28px; margin-top: 8px; border-radius: 6px; background: var(--eau); }
+.plage-axe::before { content: ""; position: absolute; inset: 0 calc(100% - var(--a)) 0 var(--de); background: color-mix(in srgb, var(--fil) 24%, white); }
+.plage-nominal { position: absolute; inset-block: 0; left: 50%; width: 2px; background: var(--gris); }
+.plage-zone { position: absolute; inset-block: 0; left: calc((239 - 200) / 60 * 100%); width: calc(3 / 60 * 100%); border-radius: 3px; background: var(--fil); }
+.plage-bornes { position: relative; height: 1.5rem; margin-top: 6px; color: var(--gris); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.plage-bornes span { position: absolute; transform: translateX(-50%); }
+.plage-bornes span:nth-child(1) { left: var(--de); } .plage-bornes span:nth-child(2) { left: 50%; } .plage-bornes span:nth-child(3) { left: var(--a); }
+
+/* Barres : deux bleus du même fil, la valeur toujours écrite au bout */
+.barres-legende { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--gris); font-size: .95rem; }
+.barres-legende span { display: inline-flex; align-items: center; gap: 8px; }
+.cle { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--fil); }
+.barres, .barres tbody, .barres tr, .barres th, .barres td { display: block; }
+.barres { width: 100%; }
+.barres thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.barres tr { padding-top: 12px; }
+.barres th { padding: 0 0 4px; font-weight: 600; line-height: 1.35; text-align: left; }
+.barres td { display: flex; align-items: center; gap: 8px; padding: 0; font-size: .95rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.barres td + td { margin-top: 3px; }
+.barre-cout { width: calc((100% - 3.5rem) * var(--v) / 160); height: 14px; border-radius: 0 5px 5px 0; background: var(--fil); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cle--sans, .barre-cout--sans { background: var(--fil2); }
+
+/* ---------- Ma part, en équipe, reste à faire : mêmes mots et mêmes icônes partout ---------- */
+.part-niveau { display: grid; align-content: start; gap: 18px; margin: 0; padding: 24px 26px; border: 1px solid var(--filet); border-radius: 22px; background: var(--blanc); }
+.part-niveau dt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.part-niveau dt .icone { margin-left: -2px; color: var(--fil); }
+.part-niveau dd { margin: 2px 0 0; padding-left: 30px; color: var(--gris); line-height: 1.5; text-wrap: pretty; }
+.part-reste dt { width: fit-content; margin-left: -8px; padding: 3px 12px 3px 8px; border-radius: 10px; background: var(--lum-clair); }
+.part-reste dt .icone { color: var(--encre); }
+
+.projets-lies { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; max-width: none; margin-top: 22px; }
+.projets-lies span { color: var(--gris); }
+.projets-lies a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.strategie { font-weight: 600; }
+/* 44 px de haut au doigt pour un lien dans le texte, sans écarter les lignes */
+:is(.strategie, .part-niveau, .trace figcaption, .competence-chapeau, .chapeau, .paires dd) a { position: relative; display: inline-block; }
+:is(.strategie, .part-niveau, .trace figcaption, .competence-chapeau, .chapeau, .paires dd) a::after { content: ""; position: absolute; inset: -.7rem -.3rem; }
+/* Le nom d'une ligne de tableau (plus petit) : la marge de la case porte la zone de toucher */
+.tableau th a { position: relative; display: inline-block; }
+.tableau th a::after { content: ""; position: absolute; inset: -.8rem -.3rem; }
+
+.paires > div { padding-block: 12px; border-top: 1px solid var(--filet); }
+.paires > div:first-child { border-top: 0; }
+.paires dt { font-weight: 600; }
+.paires dd { margin: 0; color: var(--gris); text-wrap: pretty; }
+@media (min-width: 40rem) { .paires > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 24px; } }
+
+/* ---------- Synoptiques ----------
+   Deux couches : le lagon pour la gestion d'énergie, l'encre pour la sécurité. Traits de 1,5 px à
+   toute taille ; le texte grossit quand le dessin rétrécit, pour rester lisible sur téléphone. */
+.synoptique { font-family: var(--texte); }
+.syn-fond-energie { fill: var(--syn-energie); }
+.syn-fond-securite { fill: var(--syn-securite); }
+.syn-fond-recharge { fill: var(--syn-recharge); }
+.syn-energie { stroke: var(--fil); }
+.syn-securite { stroke: var(--secu); }
+.syn-trait, .syn-icone, .syn-module { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.syn-trait path, .syn-icone *, .syn-module * { stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.syn-trait .syn-puissance { stroke-width: 4px; }
+.syn-bloc { fill: var(--blanc); stroke: var(--filet); }
+.syn-bloc .syn-ma-part { stroke: var(--fil); stroke-width: 2.5px; }
+.syn-auteur { stroke: var(--encre); }
+.syn-module { stroke: var(--encre); }
+.syn-module .syn-borne { stroke-width: 3px; }
+.syn-module .syn-charge { stroke: var(--fil); stroke-width: 5px; stroke-linecap: butt; vector-effect: none; }
+.syn-couche, .syn-coupe { fill: var(--gris); font-weight: 500; }
+.syn-nom { fill: var(--encre); font-weight: 600; }
+.syn-nom, .syn-coupe, .syn-role { text-anchor: middle; }
+.syn-coupe { paint-order: stroke; stroke: var(--syn-securite); stroke-width: 10px; stroke-linejoin: round; }
+.syn-role { display: none; fill: var(--gris); font-size: 10.5px; }
+.syn-couche, .syn-coupe, .syn-nom { font-size: 22px; }
+@container (max-width: 17.99rem) { .syn-nom { font-size: 19px; letter-spacing: -.02em; transform: translateY(4px); } }
+@container (min-width: 18rem) { .syn-couche, .syn-coupe, .syn-nom { font-size: 20px; } }
+@container (min-width: 20rem) { .syn-couche, .syn-coupe, .syn-nom { font-size: 18px; } }
+@container (min-width: 26rem) { .syn-couche, .syn-coupe, .syn-nom { font-size: 14px; } }
+@container (max-width: 25.99rem) { .syn-nom:lang(en) text:nth-of-type(4) { font-size: 16.5px; } } /* « Suppression » reste dans sa case */
+@container (min-width: 31rem) { .syn-couche { font-size: 12px; } .syn-coupe { font-size: 11.5px; } .syn-nom { font-size: 12.5px; } }
+@container (min-width: 34rem) { .syn-role { display: inline; } }
+.legende-auteurs { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--gris); font-size: .95rem; }
+.legende-auteurs > * { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- Lecteur de schéma : le schéma entier, puis bloc par bloc ---------- */
+.lecteur { margin-top: 26px; padding: 18px 20px 22px; border: 2.5px solid var(--fil); border-radius: 28px; background: var(--blanc); }
+.lecteur-vue { position: relative; overflow: hidden; overflow: clip; aspect-ratio: 1934 / 1260; border-radius: 14px; background: var(--papier); touch-action: pan-y; }
+.lecteur-vue:focus-visible { outline-offset: 3px; }
+.lecteur-vue.zoome { cursor: grab; } .lecteur-vue.tire { cursor: grabbing; }
+.lecteur-plan { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .75s cubic-bezier(.2, .75, .2, 1); } /* sans « will-change » : il figerait le schéma à sa petite taille, flou une fois agrandi */
+.lecteur-plan img { width: 100%; height: auto; }
+.lecteur-zone { position: absolute; opacity: 0; pointer-events: none; border-radius: 3px; outline: 4px solid var(--fil); box-shadow: 0 0 0 200vmax rgb(248 251 251 / .55); transition: opacity .35s; }
+.lecteur-zone.active { opacity: 1; }
+/* Les points à toucher : un rond de 26 px dans une cible de 44 px, de taille constante quel que soit le zoom */
+.lecteur .lecteur-point { position: absolute; display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; transform: scale(calc(1 / var(--e, 1))); transition: transform .75s cubic-bezier(.2, .75, .2, 1); visibility: hidden; }
+.lecteur .lecteur-point.vu { visibility: visible; }
+.lecteur-point::before { content: ""; width: 26px; height: 26px; border: 3px solid var(--fil); border-radius: 50%; background: radial-gradient(circle, var(--fil) 4px, #fff 5px); box-shadow: 0 3px 10px -3px rgb(18 48 58 / .5); transition: scale .2s var(--ressort); }
+.lecteur-point:hover::before { scale: 1.18; }
+.lecteur-point[aria-pressed="true"]::before { border-color: var(--encre); background: radial-gradient(circle, var(--encre) 4px, var(--lum) 5px); }
+.lecteur-vue.tire .lecteur-point { transition-duration: 0s; }
+.lecteur-source { display: block; margin-top: 4px; color: var(--gris); font-size: .9em; }
+.lecteur-choix { display: grid; gap: 12px; margin: 18px 0; }
+.lecteur-choix strong, .lecteur-texte strong { font-weight: 600; }
+.lecteur-actif .lecteur-choix { display: none; }
+.lecteur-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 14px; }
+.lecteur-compte { margin-top: 14px; font: 600 1.35rem/1.2 var(--titre); }
+.lecteur-zoom, .lecteur-suite { display: flex; flex-wrap: wrap; gap: 8px; }
+.lecteur button { min-width: 48px; min-height: 48px; padding: 8px 18px; border: 2px solid var(--fil); border-radius: 24px; background: var(--blanc); color: var(--encre); font-weight: 600; transition: background-color .15s; }
+.lecteur button:hover { background: var(--eau); }
+.lecteur .lecteur-suite .fort { background: var(--fil); color: #fff; }
+.lecteur .lecteur-suite .fort:hover { background: var(--fil-fonce); }
+.lecteur-texte { min-height: 2.9em; margin: 6px 0 14px; font-size: 1.12rem; line-height: 1.45; }
+.lecteur-aide { margin: 22px 0 10px; color: var(--gris); }
+.lecteur-etapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.lecteur .lecteur-etapes button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 6px 14px 6px 8px; border-color: var(--filet); border-radius: 29px; line-height: 1.2; text-align: left; }
+.lecteur-etapes .num { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--eau); font: 600 1.15rem/1 var(--titre); }
+.lecteur .lecteur-etapes button[aria-pressed="true"] { border-color: var(--encre); background: var(--lum); }
+.lecteur-etapes button[aria-pressed="true"] .num { background: #fff; }
+/* Sans JavaScript : l'image entière, la liste des blocs, pas de commandes */
+.lecteur:not(.lecteur-actif) :is(.lecteur-aide, .lecteur-barre, .lecteur-suite, .lecteur-zoom, .lecteur-zone) { display: none; }
+.lecteur:not(.lecteur-actif) .lecteur-vue { aspect-ratio: auto; }
+.lecteur:not(.lecteur-actif) .lecteur-plan { position: static; }
+@media (min-width: 1231px) {
+  .lecteur { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 270px; column-gap: 26px; }
+  .lecteur-cote { grid-area: 1 / 2 / span 2; }
+  .lecteur-aide { margin: 4px 0 12px; }
+  .lecteur-etapes { grid-template-columns: 1fr; }
+}
+
+/* ---------- Replis ---------- */
+@media (prefers-contrast: more) {
+  .cadre, .part-niveau, .pastille { border-color: var(--gris); }
+  .syn-couche, .syn-coupe, .syn-role { fill: var(--encre); }
+}
+@media (forced-colors: active) {
+  .synoptique, .barre-cout, .cle, .plage-axe, .plage-axe::before, .plage-zone, .plage-nominal { forced-color-adjust: none; }
+  .jauge i { border: 1px solid CanvasText; background: Canvas; forced-color-adjust: none; }
+  .jauge i::after { background: Highlight; }
+  .suite li::before { border: 1px solid CanvasText; }
+  .chaine li + li::before { background: CanvasText; }
+  .rev-plan, .rev-commande input, .lecteur-point { forced-color-adjust: none; }
+}
+@media (max-width: 460px) { .appui { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 14px; } }
+@media print {
+  .trace, .part-niveau, .paires > div, .tableau tr, .suite li { break-inside: avoid; }
+  .cadre { box-shadow: none; }
+  .baie { -webkit-mask: none; mask: none; clip-path: none !important; }
+  .cadre, .chaine, .suite li::before, .plage-axe, .plage-axe::before, .plage-zone, .cle, .jauge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lecteur-aide, .lecteur-barre, .lecteur-suite, .lecteur-zoom, .lecteur-zone, .lecteur .lecteur-point { display: none; }
+  .lecteur-cote, .lecteur-compte, .lecteur-texte { display: none; } .lecteur-plan { transform: none !important; } /* les numéros et les noms des blocs sont déjà sur le schéma */
+  .lecteur .lecteur-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin: 14px 0 0; font-size: .83em; line-height: 1.38; } .lecteur-choix li { break-inside: avoid; }
+  .rev-commande, .rev-ligne, .rev-prise { display: none; }
+  .revisions { display: block; } /* A et B côte à côte, sur une seule feuille */
+  .rev-vue, .rev-textes { grid-template-columns: 1fr 1fr; align-content: start; }
+  .rev-actif .rev-plan { grid-area: auto; padding-bottom: 14px; } .rev-actif .rev-plan--b { clip-path: none; }
+  .rev-plan { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

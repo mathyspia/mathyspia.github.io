@@ -1,0 +1,31 @@
+/* ---------- Expériences ----------
+   Charte « Le fil conducteur ». Le dossier de gabarit.css (rail à gauche, parties à droite) et les
+   fiches de projets.css (le texte et sa carte côte à côte, ce que le stage montre). Ici : le lien
+   vers le CV, la note des emplois saisonniers, la liste des emplois et les deux photos de l'incendie. */
+
+/* Les noms des compétences restent entiers, même sur téléphone */
+.fiche-action { margin-top: 10px; }
+
+/* ---------- Emplois saisonniers ---------- */
+.experience-note { max-width: var(--mesure); margin-top: 4px; padding: 14px 20px; border-radius: 16px; background: var(--eau); line-height: 1.5; }
+.emplois { display: grid; margin-top: 26px; }
+.emplois > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 44px; padding-block: 24px; border-top: 1px solid var(--filet); scroll-margin-top: 10px; }
+.emplois > li:first-child { padding-top: 6px; border-top: 0; }
+.emplois h3 { margin-bottom: 0; font-size: 1.5rem; }
+.emplois .fiche-cadre { margin-top: 6px; color: var(--gris); font-weight: 500; line-height: 1.4; }
+.emplois li > p { max-width: var(--mesure); line-height: 1.55; }
+/* Arrivé depuis une autre page (« sur l'incendie de Pontevès ») : l'emploi demandé est souligné de soleil */
+.emplois > li:target h3 { text-decoration: underline; text-decoration-color: var(--lum); text-decoration-thickness: 5px; text-underline-offset: 6px; }
+.fiche-duo--photos { margin-top: 30px; }
+.fiche-duo--photos + .emplois { margin-top: 34px; }
+.fiche-duo--photos + .emplois > li:first-child { padding-top: 24px; border-top: 1px solid var(--filet); }
+
+@container (min-width: 700px) {
+  .emplois > li { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  .emplois li > div { grid-row: 1 / span 2; }
+  .emplois li > p { grid-column: 2; }
+}
+
+/* ---------- Replis ---------- */
+@media (prefers-contrast: more) { .emplois .fiche-cadre { color: var(--encre); } }
+@media print { .emplois > li, .fiche-duo--photos .trace { break-inside: avoid; } }

@@ -1,0 +1,195 @@
+/* « Et demain ? » : l'histoire au défilement.
+   Trois états : sans 3D (les moments se lisent à la suite, avec une image), .vive (la vue reste fixe
+   pendant que l'histoire avance), .prete (la 3D est chargée). html.nuit assombrit le bandeau. */
+
+/* ---------- Bandeau de nuit ---------- */
+.nuit { --nuit: #070a0d; background: var(--nuit); }
+.nuit .tete { background: linear-gradient(rgb(5 8 11 / .85), rgb(5 8 11 / .71) 58%, transparent); } /* menu lisible même devant un reflet blanc (4,5:1) */
+/* Au lever du soleil, le ciel est clair derrière le bandeau : il s'assombrit pour garder le menu lisible */
+.nuit:has(.histoire.jour) .tete { background: linear-gradient(rgb(5 8 11 / .9), rgb(5 8 11 / .76) 64%, transparent); }
+.nuit :is(.tete, .menu) { --fond: #0c1216; --blanc: #0a0f13; --encre: #f1f6f6; --gris: #c3d2d5; --pale: #41616a; --filet: #24363d; --eau: #17252b; --fil: #2ba6b1; --fil2: #6fb1f0; --focus: #fff; }
+.nuit .tete { color: var(--encre); }
+.nuit .marque:hover { color: #fff; }
+.nuit .menu .menu-cv a, .nuit .tete-cv { background: #0e7c86; }
+.nuit .menu-fil b { border-color: #0c1216; }
+.nuit .menu-fil i { background: none; }
+/* Le fond du bandeau change d'un coup entre la nuit et la page claire : les mots changent avec lui, sans fondu */
+:is(.menu li:not(.menu-cv), .langue) a:not(:hover) { transition: none; }
+
+/* ---------- La vue ---------- */
+.histoire { position: relative; z-index: 3; margin-top: calc(-1 * var(--tete-h)); color: #f3f7f7; background: #070a0d; }
+.histoire-toile, .h-voile, .h-jauge, .h-guide, .h-passer, .h-lecture, .h-charge { display: none; }
+.histoire.vive { height: calc(var(--ecrans, 12) * 100vh); height: calc(var(--ecrans, 12) * 100svh); background: none; }
+.vive .histoire-vue { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #070a0d; }
+.vive .histoire-toile { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s ease; }
+.vive.prete .histoire-toile { opacity: 1; }
+.vive .h-image { display: none; }
+/* Un voile très léger sous le texte, pour qu'il se lise sur n'importe quelle image */
+.vive .h-voile { display: block; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 85% at 0% 88%, rgb(4 6 9 / .62), rgb(4 6 9 / .3) 42%, transparent 68%); }
+
+/* ---------- Les textes ---------- */
+.vive .h-bloc { position: absolute; left: max(var(--marge), (100vw - var(--largeur)) / 2); bottom: clamp(74px, 13vh, 130px); width: min(34rem, 42vw); opacity: 0; pointer-events: none; text-shadow: 0 1px 24px rgb(4 6 9 / .7); }
+.h-bloc p { max-width: 30em; font-size: clamp(1.3rem, 1.75vw, 1.75rem); line-height: 1.38; color: #eef4f4; text-wrap: balance; }
+.h-bloc em { font-style: normal; color: #ffdfae; }
+.uni { white-space: nowrap; }
+.h-ouverture h1 { font-size: clamp(3.6rem, 9.4vw, 8.6rem); line-height: .92; }
+.h-ouverture p { margin-top: 18px; }
+.vive .h-ouverture { width: min(46rem, 88vw); bottom: clamp(128px, 21vh, 210px); }
+.h-bloc .h-grand { font: 600 clamp(1.9rem, 3.3vw, 3.3rem)/1.1 var(--titre); letter-spacing: -.014em; }
+.h-bloc .h-note { margin-top: 14px; font-size: 1rem; line-height: 1.4; color: #cfdcde; }
+/* « Concevoir. Vérifier. Maintenir. Installer. » : chaque mot arrive avec son geste */
+.h-mots span { display: block; }
+.vive .h-mots span { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .45s var(--courbe); }
+.vive .h-mots .dit { opacity: 1; translate: none; }
+.h-annee { margin-bottom: 12px; font-size: clamp(4.4rem, 10.5vw, 10rem); line-height: .84; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.vive .h-tunnel { left: 0; right: 0; bottom: auto; top: 50%; width: auto; margin-top: -6.4rem; text-align: center; text-shadow: 0 0 40px rgb(60 14 0 / .8), 0 2px 12px rgb(60 14 0 / .7); }
+.h-compteur { max-width: none !important; margin-inline: auto; font: 600 clamp(6rem, 17vw, 15rem)/.86 var(--titre) !important; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #fff !important; }
+.h-tunnel h2 { margin-top: 18px; font-size: clamp(1.5rem, 2.6vw, 2.5rem); }
+
+/* ---------- Jauge, guide, sortie, chargement ---------- */
+.vive .h-jauge { display: flex; align-items: center; gap: 12px; position: absolute; left: max(var(--marge), (100vw - var(--largeur)) / 2); top: calc(var(--tete-h) + 18px); opacity: 0; text-shadow: 0 1px 10px #000; font: 600 1.15rem/1 var(--titre); font-variant-numeric: tabular-nums; }
+.h-jauge span { position: relative; width: 52px; height: 24px; padding: 3px; border: 2px solid rgb(255 255 255 / .8); border-radius: 7px; }
+.h-jauge span::after { content: ""; position: absolute; right: -7px; top: 6px; width: 4px; height: 8px; border-radius: 0 2px 2px 0; background: rgb(255 255 255 / .8); }
+.h-jauge i { display: block; height: 100%; border-radius: 3px; background: var(--lum); transform: scaleX(var(--n, 1)); transform-origin: 0 50%; }
+.h-jauge b { min-width: 3.4em; }
+/* Sur une image claire, un fond sombre garde le pourcentage et le lien lisibles */
+.vive :is(.h-jauge, .h-passer) { isolation: isolate; }
+.vive :is(.h-jauge, .h-passer)::before { content: ""; position: absolute; z-index: -1; inset: -10px -3px -10px -14px; border-radius: 22px; background: rgb(4 6 9 / .62); }
+.vive .h-passer::before { inset: 0 -10px; }
+/* Les commandes occupent toute la vue sans rien bloquer : la sortie en haut à droite, la lecture en bas au centre, dans la
+   bande que les textes laissent toujours libre (71 px au moins, mesurée sur neuf tailles d'écran, en français et en anglais) */
+.vive .h-commandes { --bas: clamp(14px, calc(7.5vh - 31px), 24px); z-index: 2; position: absolute; inset: 0; pointer-events: none; }
+.vive .h-passer { display: inline-flex; align-items: center; position: absolute; right: max(var(--marge), (100vw - var(--largeur)) / 2); top: calc(var(--tete-h) + 8px); min-height: 44px; padding: 0 4px; pointer-events: auto; color: #e6eff0; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-decoration-thickness: 2px; text-underline-offset: 5px; text-shadow: 0 1px 10px #000; }
+.h-passer:hover { text-decoration-color: #fff; }
+:is(.h-passer, .h-lecture):focus-visible { outline-color: #fff; }
+/* Le mot au-dessus du bouton : à l'ouverture, ou quand un film n'est pas encore arrivé */
+.vive .h-guide { display: grid; justify-items: center; position: absolute; left: 0; right: 0; bottom: calc(var(--bas) + 62px); max-width: none; margin: 0; translate: 0 6px; opacity: 0; color: #fff; font-size: 1.02rem; font-weight: 500; line-height: 1.2; text-align: center; text-shadow: 0 1px 10px #000, 0 0 3px #000; transition: opacity .4s, translate .4s var(--courbe); }
+.vive.prete .h-guide.la { opacity: 1; translate: none; }
+.h-guide span { grid-area: 1 / 1; white-space: nowrap; }
+.h-guide:not(.h-patience) .h-attend, .h-guide.h-patience .h-debut { visibility: hidden; }
+/* Lecture automatique : un soleil. Au repos, un bouton jaune ; pendant la lecture, un petit rond dont les 24 rayons
+   s'allument à mesure que l'histoire avance. Il s'estompe quand la souris ne bouge plus. */
+.vive .h-lecture { display: flex; align-items: center; position: absolute; left: 0; right: 0; bottom: var(--bas); width: var(--large, 190px); height: 52px; margin-inline: auto; padding: 0; overflow: hidden; border: 0; border-radius: 26px; pointer-events: none; opacity: 0; background: linear-gradient(#fff0a3, var(--lum) 46%, #f0cd3c); color: #12303a; font-weight: 600; line-height: 1.2; box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), 0 0 0 1px rgb(7 10 13 / .3), 0 3px 12px rgb(4 6 9 / .5), 0 6px 38px rgb(247 223 93 / .34); transition: opacity .5s, width .5s var(--courbe), box-shadow .3s; }
+:lang(en) .h-lecture { --large: 166px; }
+.vive.prete .h-lecture { opacity: 1; pointer-events: auto; }
+.vive .h-lecture::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(9 14 18 / .94); opacity: 0; transition: opacity .35s; }
+.vive .h-lecture:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(7 10 13 / .3), 0 3px 12px rgb(4 6 9 / .5), 0 6px 46px rgb(247 223 93 / .6); }
+.vive .h-lecture:focus-visible { border-radius: 26px; outline-offset: 4px; }
+.h-lecture svg { position: relative; flex: none; width: 52px; height: 52px; overflow: visible; }
+.h-disque { fill: #12303a; transform-origin: 26px 26px; transition: transform .4s var(--courbe), opacity .3s; }
+.h-lecture:hover .h-disque { transform: scale(1.07); }
+.h-lecture path { fill: var(--lum); }
+.h-rayons circle { fill: none; stroke: #12303a; stroke-width: 3.4; stroke-dasharray: .34 .66; stroke-dashoffset: .17; opacity: .5; }
+.h-rayons .h-rayons-lus { opacity: 0; }
+.h-avance { fill: none; stroke: #fff; stroke-width: 12; }
+.h-lecture-mots { display: grid; position: relative; padding-left: 4px; text-align: left; transition: opacity .25s; }
+.h-lecture-mots > span { grid-area: 1 / 1; white-space: nowrap; }
+.h-lecture:not(.joue) .h-arreter, .h-lecture.joue .h-lire { visibility: hidden; }
+.vive .h-lecture.joue { width: 52px; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 3px 12px rgb(4 6 9 / .45), 0 0 30px rgb(247 223 93 / .22); }
+.vive .h-lecture.joue::before { opacity: 1; }
+.joue .h-disque { opacity: 0; }
+.joue .h-rayons circle { stroke: #fff; opacity: .34; }
+.joue .h-rayons .h-rayons-lus { stroke: var(--lum); opacity: 1; }
+.joue .h-lecture-mots { opacity: 0; }
+.vive .h-calme .h-lecture:not(:hover, :focus-visible) { opacity: .62; }
+/* Un film arrive encore : les rayons tournent */
+.h-patience .h-rayons { transform-origin: 26px 26px; animation: h-tourner 2.4s linear infinite; }
+@keyframes h-tourner { to { transform: rotate(360deg); } }
+/* Le chargement : une vraie batterie lithium, calculée dans Blender, qui se remplit cellule par cellule puis va se ranger
+   en haut à gauche, à la place exacte de la jauge */
+.vive .h-charge { display: grid; justify-items: center; position: absolute; left: 58%; right: max(var(--marge), (100vw - var(--largeur)) / 2); top: 46%; translate: 0 -50%; text-align: center; text-shadow: 0 1px 10px #000; }
+.h-pile { position: relative; width: min(500px, 100%, 66vh); margin-bottom: 18px; transform-origin: 0 0; filter: drop-shadow(0 0 calc(var(--p, 0) * 46px) rgb(247 204 80 / calc(var(--p, 0) * .42))); }
+.h-pile img { display: block; width: 100%; height: auto; }
+.h-pile .h-pile-pleine { position: absolute; inset: 0; opacity: 0; }
+.h-pile.monte .h-pile-pleine { opacity: 1; }
+.h-charge p { max-width: none; margin: 0; font: 600 clamp(1.5rem, 2.3vw, 2.05rem)/1.15 var(--titre); color: #fff; transition: opacity .3s; }
+.h-charge .h-pile-etat { margin-top: 8px; font: 500 1.05rem/1.3 var(--texte); font-variant-numeric: tabular-nums; color: #cfdcde; }
+.h-pile-etat b { display: inline-block; min-width: 3.4em; text-align: left; font-weight: 600; color: var(--lum); }
+.vive.prete .h-charge { pointer-events: none; }
+.vive.prete .h-charge p { opacity: 0; }
+.vive.pile-posee .h-charge { display: none; }
+.vive:not(.jauge-la) .h-jauge { visibility: hidden; }
+
+/* ---------- Version illustrée (sans 3D, sans JavaScript, sur papier) ---------- */
+.histoire:not(.vive) { padding: calc(var(--tete-h) + 40px) 0 60px; }
+.histoire:not(.vive) .histoire-vue { display: grid; gap: 64px; width: min(100% - 2 * var(--marge), 1000px); margin-inline: auto; }
+.histoire:not(.vive) .h-moment { display: grid; gap: 28px; }
+.histoire:not(.vive) .h-etape { display: grid; gap: 20px; margin-top: 30px; }
+.histoire:not(.vive) .h-compteur { display: none; }
+.h-image { width: 100%; border-radius: 18px; }
+
+/* ---------- La suite ---------- */
+.h-suite { position: relative; z-index: 3; padding-block: 110px 0; }
+.h-suite:focus { outline: none; }
+.h-suite .chapeau { margin-top: 18px; }
+.h-credits { margin-top: 70px; padding-top: 14px; border-top: 1px solid var(--filet); }
+.h-credits summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--fil2); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.h-credits h3 { margin-top: 20px; font-size: 1.2rem; }
+.h-credits p { margin-top: 8px; color: var(--gris); font-size: 1rem; }
+
+/* Les cellules et les fils sont clairs : une ombre douce suit le texte */
+.vive .h-batterie .h-bloc::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -100px -220px; background: radial-gradient(closest-side, rgb(4 6 9 / .74), rgb(4 6 9 / .52) 55%, transparent); }
+/* Au matin, le ciel est clair : la jauge et le lien passent à l'encre */
+.vive.jour .h-jauge, .vive.jour .h-passer { color: #12303a; text-shadow: 0 0 12px rgb(255 255 255 / .7); text-decoration-color: rgb(18 48 58 / .5); }
+.vive.jour .h-jauge span { border-color: #12303a; }
+.vive.jour :is(.h-jauge, .h-passer)::before { background: rgb(255 255 255 / .62); }
+.vive.jour .h-jauge span::after { background: #12303a; }
+.vive.jour .h-jauge i { background: #c98a00; }
+.vive.jour :is(.h-passer, .h-lecture):focus-visible { outline-color: #12303a; }
+/* Dépannage : le technicien est à gauche, les mots passent à droite */
+@media (min-aspect-ratio: 115/100) { .vive .h-zero .h-bloc + .h-bloc { left: auto; right: max(var(--marge), (100vw - var(--largeur)) / 2); width: min(26rem, 32vw); } .vive .h-zero .h-bloc:has(.h-mots) { width: auto; } }
+@media (max-width: 1120px) {
+  .vive .h-bloc { bottom: calc(clamp(154px, 21vh, 168px) + env(safe-area-inset-bottom)); }
+  .vive .h-ouverture { bottom: calc(172px + env(safe-area-inset-bottom)); }
+  /* Le menu est en bas : le bouton se pose juste au-dessus */
+  .vive .h-commandes { --bas: calc(89px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 1120px) and (max-aspect-ratio: 115/100) {
+  .vive .h-bloc { width: auto; right: var(--marge); bottom: calc(156px + env(safe-area-inset-bottom)); }
+  .vive .h-voile { background: linear-gradient(transparent 48%, rgb(4 6 9 / .78) 82%); }
+  .vive .h-ouverture { bottom: calc(196px + env(safe-area-inset-bottom)); }
+  .vive .h-charge { left: var(--marge); right: var(--marge); top: 34%; }
+  .h-pile { width: min(500px, 90%, 48vh); }
+  .vive .h-tunnel { bottom: auto; }
+  .h-bloc p { font-size: clamp(1.12rem, 4.6vw, 1.6rem); }
+  .h-annee { font-size: clamp(4.2rem, 21vw, 9rem); }
+}
+/* Téléphone debout mais court : la batterie tient entre le lien et le titre */
+@media (max-height: 740px) and (max-aspect-ratio: 115/100) { .vive .h-charge { top: calc(var(--tete-h) + 58px); translate: none; } .h-pile { width: min(90%, 28vh); margin-bottom: 8px; } .h-charge p { font-size: 1.4rem; } .h-charge .h-pile-etat { margin-top: 2px; font-size: 1rem; } }
+@media (max-height: 600px) and (max-aspect-ratio: 115/100) { .vive .h-charge { top: calc(var(--tete-h) + 12px); right: auto; justify-items: start; text-align: left; } .h-pile { width: min(140px, 34vw); margin-bottom: 2px; } .h-charge p { font-size: 1.15rem; } }
+@media (max-height: 640px) and (max-width: 1120px) and (min-aspect-ratio: 115/100) { .h-pile { width: min(290px, 100%); } }
+/* Téléphone couché : il ne reste que le soleil, sans son mot */
+@media (max-height: 520px) and (min-aspect-ratio: 115/100) {
+  .vive .h-commandes { --bas: 12px; }
+  .vive .h-lecture { width: 52px; }
+  .h-lecture-mots, .h-guide .h-debut { opacity: 0; }
+  .vive .h-charge { left: 60%; top: calc(var(--tete-h) + 60px); translate: none; }
+  .h-pile { width: 200px; margin-bottom: 6px; }
+  .h-charge p { font-size: 1.3rem; }
+  .h-charge .h-pile-etat { margin-top: 2px; font-size: 1rem; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 115/100) and (max-width: 1120px) {
+  .vive .h-commandes { --bas: calc(84px + env(safe-area-inset-bottom)); }
+  .vive .h-bloc { bottom: calc(118px + env(safe-area-inset-bottom)); width: min(34rem, 40vw); }
+  .vive .h-ouverture { bottom: calc(148px + env(safe-area-inset-bottom)); width: 56vw; }
+  .vive .h-tunnel { bottom: auto; width: auto; margin-top: -7.8rem; }
+}
+@media print {
+  .nuit { background: #fff; }
+  .histoire { margin: 0; padding: 0 !important; color: #000; background: none !important; height: auto !important; }
+  .histoire .histoire-vue { position: static !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; background: none !important; }
+  .histoire-toile, .h-voile, .h-jauge, .h-guide, .h-commandes, .h-charge, .h-compteur { display: none !important; }
+  .histoire .h-moment .h-bloc { display: flow-root; }
+  .histoire .h-bloc { position: static !important; width: auto !important; margin: 0 !important; opacity: 1 !important; visibility: visible !important; translate: none !important; text-align: left !important; text-shadow: none !important; }
+  .h-bloc :is(p, em, h1, h2, h3) { color: #12303a !important; }
+  .histoire .h-ouverture h1 { font-size: 34pt; }
+  .histoire .h-moment, .histoire .h-etape { display: flow-root !important; margin: 0 !important; padding-top: 4mm; break-inside: avoid; }
+  .histoire .h-moment:has(.h-etape) { break-inside: auto; }
+  .histoire .h-image { display: block !important; float: left; width: 54mm; height: auto; margin-right: 7mm; border-radius: 3mm; }
+  .histoire .h-bloc p { max-width: none; font-size: 13pt; }
+  .histoire .h-annee { font-size: 24pt !important; }
+  .histoire .h-grand { font-size: 15pt !important; }
+  .histoire .h-note { font-size: 10pt !important; }
+  .histoire .h-mots span { display: inline; opacity: 1 !important; translate: none !important; }
+  .histoire .h-batterie .h-bloc::before { display: none; }
+}

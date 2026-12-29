@@ -1,0 +1,101 @@
+/* Base de la charte « Le fil conducteur » : remise à zéro, texte, liens, boutons,
+   retour visuel des clics, mouvement réduit, couleurs forcées, impression. Dépend de jetons.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--tete-h) + 18px); background: var(--fond); color-scheme: light; }
+body { margin: 0; overflow-x: clip; color: var(--encre); font: 400 1.125rem/1.56 var(--texte); -webkit-font-smoothing: antialiased; font-feature-settings: "kern", "liga"; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+table { border-collapse: collapse; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:where(a:focus-visible, button:focus-visible) { border-radius: 4px; }
+.js.pose:not(.calme) { scroll-behavior: smooth; }
+
+/* Texte */
+h1, h2, h3, h4 { font-family: var(--titre); font-weight: 600; line-height: 1.04; letter-spacing: -.018em; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 6.2vw, 5.6rem); line-height: .98; letter-spacing: -.026em; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); }
+h3 { font-size: clamp(1.45rem, 1.9vw, 1.75rem); line-height: 1.14; letter-spacing: -.008em; }
+h4 { font-size: 1.22rem; line-height: 1.22; letter-spacing: -.004em; }
+p { max-width: var(--mesure); }
+p, li, dd, figcaption { text-wrap: pretty; }
+strong, b { font-weight: 600; }
+.chapeau { font-size: clamp(1.15rem, 1.55vw, 1.35rem); line-height: 1.52; max-width: 38em; color: var(--gris); }
+.gris { color: var(--gris); }
+.chiffres { font-variant-numeric: tabular-nums; }
+
+/* Liens dans le texte : souligné azur, qui s'épaissit au survol */
+:where(main) :where(p, li, dd, td, th, figcaption, blockquote) a:not([class]) { font-weight: 500; text-decoration: underline; text-decoration-color: var(--fil2); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-thickness .15s; }
+:where(main) :where(p, li, dd, td, th, figcaption, blockquote) a:not([class]):hover { text-decoration-thickness: 3.5px; }
+.lien { display: inline-block; padding-block: 10px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--fil2); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-thickness .15s; }
+.lien:hover { text-decoration-thickness: 4px; }
+
+/* Grille commune : 1296 px au plus, marges qui respirent */
+.grille { width: min(100% - 2 * var(--marge), var(--largeur)); margin-inline: auto; }
+
+/* Masqué à l'écran, lu par les lecteurs d'écran (deux noms, pour l'ancien et le nouveau balisage) */
+.masque, .visuellement-masque { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: fixed; left: 12px; top: -90px; z-index: 80; padding: 14px 20px; border-radius: 10px; background: var(--blanc); color: var(--encre); font-weight: 600; box-shadow: 0 2px 12px rgb(18 48 58 / .2); }
+.evitement:focus { top: 12px; }
+[hidden] { display: none !important; }
+
+/* Icônes au trait : 1,7 px à l'écran quelle que soit leur taille */
+.icone { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
+.icone > * { vector-effect: non-scaling-stroke; }
+
+/* Boutons : plein (lagon) ou clair. Une seule forme, un seul rayon. */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 26px; border: 2px solid var(--fil); border-radius: 27px; background: var(--fil); color: #fff; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
+.bouton:hover { background: var(--fil-fonce); border-color: var(--fil-fonce); }
+.bouton:active { transform: scale(.98); }
+
+/* Retour visuel d'un clic (site.js) : ce qu'on touche s'enfonce aussitôt ; vers une autre page, le lien
+   reste enfoncé, une ligne se remplit en haut de l'écran, puis la page suivante la termine en arrivant. */
+:is(a, button):active { transition-duration: .05s; }
+:is(.bouton, .tete-cv, .menu a, .galerie-btn, button[data-i], button.pas, .rangee-inter, [data-fermer]):active, .lien-clique { transform: scale(.97); }
+.bouton.lien-clique, .tete-cv.lien-clique { filter: brightness(.92); }
+.chargement { position: fixed; left: 0; top: 0; z-index: 100; width: 100%; height: 3px; pointer-events: none; opacity: 0; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--fil), var(--lum)); }
+html.vers-page .chargement { opacity: 1; animation: chargement-part 2.6s cubic-bezier(.08, .75, .2, 1) forwards; }
+html.vers-page, html.vers-page * { cursor: progress !important; }
+html.arrive .chargement { animation: chargement-fin .6s ease-out forwards; }
+/* Préparation de la page (debut.js, puis pret.js) : l'ancienne page reste à l'écran jusqu'à ce que celle-ci
+   soit complète, il n'y a donc ni page blanche ni élément qui se place sous les yeux du visiteur. Un
+   navigateur qui affiche plus tôt montre la page sans le fil, qui apparaît ensuite en fondu (.fondu). */
+html.prepare :is(.brume, .toile-fil) { opacity: 0; }
+html.prepare *, html.prepare *::before, html.prepare *::after { transition: none !important; }
+html.fondu :is(.brume, .toile-fil) { transition: opacity .3s; }
+@keyframes chargement-part { from { transform: scaleX(.3); } to { transform: scaleX(.88); } }
+@keyframes chargement-fin { 0% { opacity: 1; transform: scaleX(.88); } 60% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+.bouton-clair, .bouton--verre { background: var(--blanc); color: var(--encre); }
+.bouton-clair:hover, .bouton--verre:hover { background: var(--eau); border-color: var(--fil); color: var(--encre); }
+.bouton .icone { width: 22px; height: 22px; }
+.bouton .fleche { transition: translate .2s var(--courbe); }
+.bouton:hover .fleche { translate: 0 2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+/* Sans JavaScript, le réglage « réduire les animations » de l'appareil est suivi à la lettre */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.js) *, html:not(.js) *::before, html:not(.js) *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Passage d'une page à l'autre : la nouvelle page, complète, remplace l'ancienne d'un coup. Un fondu
+   superposait les deux textes pendant un dixième de seconde : retiré le 25/12/2026. */
+
+/* Contraste élevé de Windows : les repères gardent un trait visible */
+@media (forced-colors: active) {
+  .bouton, .bouton-clair { border: 2px solid ButtonText; }
+  .icone { forced-color-adjust: auto; }
+}
+@media (prefers-contrast: more) { :root { --gris: #24414b; --pale: #6f9499; } }
+
+/* Papier et PDF : pas de brume ni de fil, des boutons dessinés au trait */
+@media print {
+  .brume, .toile-fil, .evitement { display: none !important; }
+  html { background: #fff; }
+  /* Sur papier, pas de menu en bas : sa place réservée (règles tablette, la feuille fait 794 px) disparaît */
+  body { padding-bottom: 0 !important; background: #fff; font-size: 11pt; }
+  .bouton { border-color: currentColor; background: none; color: var(--encre); }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: var(--gris); }
+}
